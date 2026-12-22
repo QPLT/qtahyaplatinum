@@ -186,7 +186,6 @@ header .dug{min-height:44px;padding:0 20px}
 .kart .yer{font-size:12.5px;color:var(--a1);opacity:.9}
 .kart h3{font-size:clamp(25px,2.2vw,32px)}
 .kart .et{font-size:13px;color:#cfd5df}
-@media(min-width:1081px){.kart.genis{grid-column:span 2;aspect-ratio:auto}}
 
 /* Portföy listesi */
 .liste{border-top:1px solid var(--c)}
@@ -619,14 +618,16 @@ const filmDur=d=>{durum();$$(".fk.oyn video").forEach(v=>d?v.pause():v.play().ca
 
 // Kartlar ve liste
 const ADLAR={hepsi:"Tümü",proje:"Konut projeleri",villa:"Villalar",daire:"Daireler",ticari:"Ticari",arsa:"Arsa"},TEK={daire:"Daire",ticari:"Ticari",arsa:"Arsa"};
-const kart=(p,i)=>`<a class="kart" href="#${p.id}" data-id="${p.id}" data-r style="--d:${(i%3)*.08}s"><span class="res${p.gorsel?"":" bos"}">${p.gorsel?`<img src="${kapak(p)}" alt="" loading="lazy">`:""}${p.video&&ince?`<video muted playsinline loop preload="none" aria-hidden="true"></video>`:""}</span><span class="gv"><span class="yer">${esc(p.yer)}</span><h3>${esc(p.ad)}</h3>${p.etiket?`<span class="et">${esc(p.etiket)}</span>`:""}</span></a>`;
+const kart=(p,i)=>`<a class="kart" href="#${p.id}" data-id="${p.id}" data-r style="--d:${(i%3)*.08}s"><span class="res${p.gorsel?"":" bos"}">${p.gorsel?`<img src="${kapak(p)}" alt="" loading="lazy">`:""}${p.video?`<video muted playsinline loop preload="none" aria-hidden="true"></video>`:""}</span><span class="gv"><span class="yer">${esc(p.yer)}</span><h3>${esc(p.ad)}</h3>${p.etiket?`<span class="et">${esc(p.etiket)}</span>`:""}</span></a>`;
 const satir=(p,i)=>`<li data-r style="--d:${Math.min(i,6)*.05}s"><a class="kart satir" href="#${p.id}" data-id="${p.id}"><span class="kres">${p.gorsel?`<img src="${kapak(p)}" alt="" loading="lazy">`:""}</span><span class="sad"><h3>${esc(p.ad)}</h3><span>${esc(p.yer)}</span></span><span class="set">${esc(p.etiket||TEK[p.tur]||"")}</span><span class="sok" aria-hidden="true">→</span></a></li>`;
 const ON=$(".onizle");
+const BAS={pera:2,crystal:5,toki:4,bolcek3:2,sera:4,koru:3,alberello:21,fortis:5,vitrin:5,asmali:6,lavista:6,sabanli:5,towncenter:6,insula:1,altievler:4,orduevi:5,bolcek1:2,bolcek6:2,icon:3,qatro:6,"yb-esyali":5,spbahce:3};
+const KIO=new IntersectionObserver(es=>es.forEach(e=>{const k=e.target,v=$("video",k);if(!v)return;
+ if(e.isIntersecting&&!tasarruf&&!$("#detay").open){if(!v.src)v.src=bul(k.dataset.id).video+"#t="+(BAS[k.dataset.id]??3);v.play().then(()=>k.classList.add("oynar")).catch(()=>{})}else{v.pause();k.classList.remove("oynar")}}),{threshold:.55});
+const kartDur=d=>$$(".kart.oynar video").forEach(v=>d?v.pause():v.play().catch(()=>{}));
 function bagla(iz){
+ $$(".kart:not(.satir)",iz).forEach(k=>{if($("video",k))KIO.observe(k)});
  if(!ince)return;
- $$(".kart:not(.satir)",iz).forEach(k=>{const v=$("video",k),p=bul(k.dataset.id);if(!v)return;
-  k.addEventListener("pointerenter",()=>{if(!v.src)v.src=p.video+"#t=3";v.play().then(()=>k.classList.add("oynar")).catch(()=>{})});
-  k.addEventListener("pointerleave",()=>{k.classList.remove("oynar");v.pause()})});
  $$(".satir",iz).forEach(k=>{const p=bul(k.dataset.id);if(!p.gorsel)return;
   k.addEventListener("pointerenter",()=>{$("img",ON).src=kapak(p);ON.classList.add("on")});
   k.addEventListener("pointerleave",()=>ON.classList.remove("on"))})}
@@ -634,7 +635,7 @@ if(ince)$("#dIzgara").addEventListener("pointermove",e=>{ON.style.transform=`tra
 function kur(iz,turler,sec,ciz){const l=P.filter(p=>turler.includes(p.tur)&&p.id!=="pera"),f=$(`[data-f="${sec}"]`),I=$(iz);
  const t=["hepsi",...turler.filter(x=>l.some(p=>p.tur===x))];
  f.innerHTML=t.length>2?t.map((x,i)=>`<button data-t="${x}" aria-pressed="${!i}">${ADLAR[x]}<sup>${x==="hepsi"?l.length:l.filter(p=>p.tur===x).length}</sup></button>`).join(""):"";
- const goster=x=>{const s=l.filter(p=>x==="hepsi"||p.tur===x);I.innerHTML=s.map(ciz).join("");if(ciz===kart){const K=$$(".kart",I),m=s.length%3;if(m&&s.length>3){K[0].classList.add("genis");if(m===1)K[K.length-1].classList.add("genis")}}bagla(I);gozle(I)};
+ const goster=x=>{const s=l.filter(p=>x==="hepsi"||p.tur===x);I.innerHTML=s.map(ciz).join("");bagla(I);gozle(I)};
  $$("button",f).forEach(b=>b.onclick=()=>{$$("button",f).forEach(y=>y.setAttribute("aria-pressed",y===b));goster(b.dataset.t)});
  goster("hepsi")}
 kur("#pIzgara",["proje","villa"],"p",kart);kur("#dIzgara",["daire","ticari","arsa"],"d",satir);
@@ -665,10 +666,10 @@ function ac(id){const p=bul(id);if(!p)return;
  $(".i-k",isik).onclick=dl._isikKapat;$(".i-o",isik).onclick=()=>gos(gi-1);$(".i-s",isik).onclick=()=>gos(gi+1);
  let x0=null;isik.addEventListener("pointerdown",e=>{x0=e.clientX});isik.addEventListener("pointerup",e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>50)gos(gi+(d<0?1:-1))});
  $(".kapat",dl).onclick=()=>dl.close();
- document.body.classList.add("kilit");dl.showModal();filmDur(true);dl.scrollTop=0;$(".kapat",dl).focus();history.replaceState(null,"","#"+id)}
+ document.body.classList.add("kilit");dl.showModal();filmDur(true);kartDur(true);dl.scrollTop=0;$(".kapat",dl).focus();history.replaceState(null,"","#"+id)}
 dl.addEventListener("cancel",e=>{const i=$(".isik",dl);if(i&&!i.hidden){e.preventDefault();dl._isikKapat()}});
 dl.addEventListener("keydown",e=>{const i=$(".isik",dl);if(i&&!i.hidden&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){e.preventDefault();dl._gos(e.key==="ArrowLeft"?-1:1)}});
-dl.addEventListener("close",()=>{$("video",dl)?.pause();document.body.classList.remove("kilit");history.replaceState(null,"",location.pathname);filmDur(false)});
+dl.addEventListener("close",()=>{$("video",dl)?.pause();document.body.classList.remove("kilit");history.replaceState(null,"",location.pathname);filmDur(false);kartDur(false)});
 const ilk=location.hash.slice(1);if(bul(ilk))ac(ilk);
 
 // Hakkımızda, kanallar, iletişim
