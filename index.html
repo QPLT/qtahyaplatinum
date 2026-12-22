@@ -118,8 +118,8 @@ header .dug{min-height:44px;padding:0 20px}
 .hk{position:absolute;inset:0;border-radius:18px;overflow:hidden;background:#02050c;box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(214,174,96,.22);-webkit-user-drag:none}
 .hk img,.hk video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .hk video{opacity:0;transition:opacity .8s}
-.hk.onde video{opacity:1}
-.hk.onde{box-shadow:0 40px 90px -20px rgba(0,0,0,.9),0 0 0 1.5px var(--a)}
+.hk.oncu video{opacity:1}
+.hk.oncu{box-shadow:0 40px 90px -20px rgba(0,0,0,.9),0 0 0 1.5px var(--a)}
 .hk span{position:absolute;left:0;right:0;bottom:0;padding:44px 14px 14px;background:linear-gradient(0deg,rgba(4,8,18,.92),rgba(4,8,18,0));font-size:11.5px;line-height:1.35;color:var(--a1)}
 .hk span b{display:block;font:700 16px/1.2 Pagella,serif;color:var(--y)}
 #giris::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(0deg,var(--g) 0,rgba(6,12,26,.86) 24%,rgba(6,12,26,0) 50%)}
@@ -580,9 +580,9 @@ const GI=$("#giris"),SA=$("#sahne"),HA=$("#halka"),HL=P.filter(p=>p.video&&poste
 HA.innerHTML=HL.map(p=>`<a class="hk" href="#${p.id}" data-id="${p.id}" draggable="false" aria-label="${esc(p.ad)}, projeyi açın"><img src="${poster(p)}" alt="" draggable="false" decoding="async"><span><b>${esc(p.ad)}</b>${esc(p.yer)}</span></a>`).join("");
 const HK=$$(".hk",HA),HV=document.createElement("video");HV.muted=true;HV.playsInline=true;HV.loop=true;HV.setAttribute("aria-hidden","true");
 let R=600,rot=0,hiz=0,oto=az?0:-.07,tut=false,sonX=0,yol=0,onde=-1,aktif=true,gorunur=true,hedef=null,sonY=scrollY;
-function olc(){const m=innerWidth<=860,h=Math.round(m?Math.min(innerHeight*.33,300):Math.min(innerHeight*.44,440)),w=Math.round(h*9/16);HA.style.setProperty("--w",w+"px");HA.style.setProperty("--h",h+"px");R=Math.round((w+(m?22:36))*N/(2*Math.PI));HK.forEach((k,i)=>k.style.transform=`rotateY(${i*ADIM}deg) translateZ(${R}px)`)}
-olc();addEventListener("resize",olc);
-function ondeYap(i){if(i===onde)return;HK[onde]?.classList.remove("onde");onde=i;const k=HK[i],p=HL[i];k.classList.add("onde");$("#ondeAd").textContent=p.ad;$("#ondeYer").textContent=p.yer;
+function olc(){const m=innerWidth<=860;let h=Math.round(m?Math.min(innerHeight*.27,250):Math.min(innerHeight*.44,440)),oy=0;if(m){const H=$(".giris-alt .h1"),GA=H.offsetParent,alt=GA.offsetTop+H.offsetTop-18,ust=$("header").offsetHeight+14;h=Math.max(150,Math.min(h,alt-ust));oy=Math.round((ust+alt)/2)}const w=Math.round(h*9/16);HA.style.setProperty("--w",w+"px");HA.style.setProperty("--h",h+"px");R=Math.round((w+(m?22:36))*N/(2*Math.PI));HA.style.top=m?Math.round(oy-R*Math.sin(7*Math.PI/180))+"px":"";HK.forEach((k,i)=>k.style.transform=`rotateY(${i*ADIM}deg) translateZ(${R}px)`)}
+olc();addEventListener("resize",olc);document.fonts&&document.fonts.ready.then(olc);
+function ondeYap(i){if(i===onde)return;HK[onde]?.classList.remove("oncu");onde=i;const k=HK[i],p=HL[i];k.classList.add("oncu");$("#ondeAd").textContent=p.ad;$("#ondeYer").textContent=p.yer;
  if(!tasarruf){HV.src=p.video+"#t=2";k.insertBefore(HV,$("span",k));if(aktif)HV.play().catch(()=>{})}}
 SA.addEventListener("pointerdown",e=>{tut=true;sonX=e.clientX;yol=0;hedef=null;SA.classList.add("tut")});
 addEventListener("pointermove",e=>{if(!tut)return;const d=e.clientX-sonX;sonX=e.clientX;yol+=Math.abs(d);hiz=d*.14;rot+=hiz},{passive:true});
