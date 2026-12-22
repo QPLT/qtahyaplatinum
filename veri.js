@@ -12,6 +12,7 @@ window.FIRMA = {
   yetki: "4300268",
   sahibinden: "https://qtahyaplatinumgayrimenkul.sahibinden.com",
   google: "https://g.page/r/CdNZ11ne0RtmEBM/review",
+  portfoy: 140, // Sahibinden mağazasındaki toplam ilan sayısı
 };
 
 window.PROJELER = [

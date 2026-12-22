@@ -334,7 +334,7 @@ dialog::backdrop{background:rgba(3,6,14,.7)}
   <img class="ac-q" id="acQ" src="img/q.png" alt="" width="640" height="620" fetchpriority="high">
   <div class="ac-ad" id="acAd"><h1>Qtahya Platinum <em>Gayrimenkul</em></h1><p>Kütahya · Gaybi Efendi Caddesi No: 39</p></div>
   <div class="ac-satir" id="acSatir">
-   <p><span>Kütahya merkezli gayrimenkul danışmanlığı</span>Konut projeleri, villalar, daireler, ticari ve arsa.</p>
+   <p><span>Kütahya merkezli gayrimenkul danışmanlığı</span>140 portföy: konut projeleri, villalar, daireler, ticari ve arsa.</p>
    <p><span>Her portföy yerinde</span>Kendimiz geziyor, çekiyor, filmini hazırlıyoruz.</p>
    <p><span>Q Class VIP Vito</span>Portföyleri sizinle birlikte, VIP araçla geziyoruz.</p>
    <p><span>Taşınmaz ticareti yetki belgesi no 4300268</span>Değerini bilenler doğru yerde buluşur.</p>
@@ -574,7 +574,7 @@ const ilk=location.hash.slice(1);if(bul(ilk))ac(ilk);
 
 // Hakkımızda, kanallar, iletişim
 const say=t=>P.filter(p=>t.includes(p.tur)).length;
-$("#rakam").innerHTML=`<div><dd>${P.length}</dd><dt>portföy ve proje</dt></div><div><dd>${say(["proje","villa"])}</dd><dt>konut ve villa projesi</dt></div><div><dd>${F.yetki}</dd><dt>taşınmaz ticareti yetki belgesi no</dt></div><div><dd>Teta</dd><dt>Mühendislik ile iş ortaklığı</dt></div>`;
+$("#rakam").innerHTML=`<div><dd>${F.portfoy||P.length}</dd><dt>portföy, Sahibinden'de ilanda</dt></div><div><dd>${say(["proje","villa"])}</dd><dt>konut ve villa projesi</dt></div><div><dd>${F.yetki}</dd><dt>taşınmaz ticareti yetki belgesi no</dt></div><div><dd>Teta</dd><dt>Mühendislik ile iş ortaklığı</dt></div>`;
 const ik={tel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',yer:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>',bel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>',sh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10 12 4l8 6v10H4z"/><path d="M10 20v-6h4v6"/></svg>',yil:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>'};
 const kanallar=[[`https://www.instagram.com/${F.instagram}/`,ik.ig,"Instagram","@"+F.instagram,"Satılık portföy videolarımız"],F.sahibinden&&[F.sahibinden,ik.sh,"Sahibinden","Mağazamız","Tüm ilanlarımız tek yerde"],F.google&&[F.google,ik.yil,"Google","Yorum bırakın","Bizimle çalıştıysanız değerlendirin"]].filter(Boolean);
 $("#kanal").innerHTML=kanallar.map(([u,s,k,b,t])=>`<a target="_blank" rel="noopener" href="${esc(u)}">${s}<b><small>${k}</small>${esc(b)}</b><span>${t}</span><span class="sok" aria-hidden="true">→</span></a>`).join("");
