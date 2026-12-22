@@ -319,9 +319,6 @@ dialog::backdrop{background:rgba(3,6,14,.7)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.js [data-r]{opacity:1;transform:none}}
 /* kopya koruması */
 img,video{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
-.filigran{position:relative}
-.filigran::before{content:"";position:absolute;right:14px;bottom:14px;width:46px;height:46px;background:url(img/q.png) center/contain no-repeat;opacity:.55;pointer-events:none;z-index:3}
-.isik .filigran-i{position:absolute;right:calc(50% - min(46vw,600px) + 18px);bottom:calc(8vh + 18px);width:54px;opacity:.55;pointer-events:none}
 </style>
 </head><body>
 <header id="ust"><div class="kap">
@@ -563,7 +560,7 @@ function ac(id){const p=bul(id);if(!p)return;
   ${G.length?`<div class="d-gal"><h3>Fotoğraflar<span>${G.length}</span></h3><div class="galeri">${G.map((g,i)=>`<button data-g="${i}" aria-label="Fotoğraf ${i+1}, büyüt"><img src="${g}" alt="${esc(p.ad)}, fotoğraf ${i+1}" loading="lazy"></button>`).join("")}</div></div>`:""}
   <p class="not">Fiyat, ödeme ve güncel durum bilgisi için bize ulaşın. Görseller temsili olabilir.</p>
  </div></div>
- <div class="isik" hidden role="group" aria-label="Fotoğraf görüntüleyici"><img alt=""><img class="filigran-i" src="img/q.png" alt=""><button class="i-k" aria-label="Kapat">×</button><button class="i-o" aria-label="Önceki fotoğraf">‹</button><button class="i-s" aria-label="Sonraki fotoğraf">›</button><span class="i-n"></span></div>`;
+ <div class="isik" hidden role="group" aria-label="Fotoğraf görüntüleyici"><img alt=""><button class="i-k" aria-label="Kapat">×</button><button class="i-o" aria-label="Önceki fotoğraf">‹</button><button class="i-s" aria-label="Sonraki fotoğraf">›</button><span class="i-n"></span></div>`;
  const isik=$(".isik",dl),gos=i=>{gi=(i+G.length)%G.length;$("img",isik).src=G[gi];$("img",isik).alt=`${p.ad}, fotoğraf ${gi+1}`;$(".i-n",isik).textContent=`${gi+1} / ${G.length}`};
  dl._isikKapat=()=>{isik.hidden=true;$$(".galeri button",dl)[gi]?.focus()};
  dl._gos=d=>gos(gi+d);
