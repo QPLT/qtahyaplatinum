@@ -59,9 +59,18 @@ header .dug{min-height:44px;padding:0 20px}
 #acilis{position:relative;height:420vh;background:#03060d}
 .ac-sabit{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center;background:#03060d;isolation:isolate}
 .ac-fon{position:absolute;inset:0;z-index:0;isolation:isolate;opacity:0;transition:opacity 2.6s var(--e) .6s}
-.acik .ac-fon{opacity:.55}
-.ac-fon img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:opacity,transform;filter:saturate(.85) contrast(1.06) brightness(.9)}
-.ac-fon img:first-child{opacity:1}
+.acik .ac-fon{opacity:1}
+.ac-fon{background:radial-gradient(90% 70% at 50% 42%,#0d1c3c 0,#070f22 48%,#03060d 100%)}
+.ac-fon i{position:absolute;border-radius:50%;filter:blur(60px);will-change:transform;mix-blend-mode:screen}
+.ac-fon .l1{width:62vmax;height:62vmax;left:-14vmax;top:-22vmax;background:radial-gradient(closest-side,rgba(214,174,96,.30),rgba(214,174,96,0));animation:suz1 22s ease-in-out infinite alternate}
+.ac-fon .l2{width:70vmax;height:70vmax;right:-24vmax;bottom:-30vmax;background:radial-gradient(closest-side,rgba(52,96,190,.34),rgba(52,96,190,0));animation:suz2 26s ease-in-out infinite alternate}
+.ac-fon .l3{width:40vmax;height:40vmax;left:50%;top:46%;margin:-20vmax 0 0 -20vmax;background:radial-gradient(closest-side,rgba(241,220,166,.16),rgba(241,220,166,0));animation:suz3 14s ease-in-out infinite alternate}
+@keyframes suz1{to{transform:translate(18vmax,12vmax) scale(1.15)}}
+@keyframes suz2{to{transform:translate(-16vmax,-10vmax) scale(1.1)}}
+@keyframes suz3{to{transform:scale(1.25)}}
+.ac-zemin{position:absolute;left:-50%;right:-50%;bottom:0;height:58%;perspective:520px;perspective-origin:50% 0;-webkit-mask:linear-gradient(transparent,#000 55%);mask:linear-gradient(transparent,#000 55%);opacity:.55}
+.ac-zemin>div{position:absolute;inset:0 0 -60% 0;transform:rotateX(74deg);transform-origin:50% 0;background-image:linear-gradient(rgba(214,174,96,.55) 1px,transparent 1px),linear-gradient(90deg,rgba(214,174,96,.4) 1px,transparent 1px);background-size:120px 120px;will-change:background-position}
+#acToz{position:absolute;inset:0;width:100%;height:100%}
 .ac-ort{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(75% 65% at 50% 46%,rgba(4,8,18,.25) 0,rgba(4,8,18,.78) 62%,rgba(3,6,13,.96) 100%),linear-gradient(180deg,rgba(3,6,13,.75) 0,rgba(3,6,13,.35) 30%,rgba(3,6,13,.5) 55%,rgba(3,6,13,.95) 100%)}
 .ac-gren{position:absolute;z-index:1;inset:-60px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.09;mix-blend-mode:overlay;animation:gren .9s steps(3) infinite}
 @keyframes gren{0%{transform:translate(0,0)}33%{transform:translate(-22px,14px)}66%{transform:translate(16px,-20px)}100%{transform:translate(0,0)}}
@@ -370,7 +379,7 @@ img,video{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 <main>
 <section id="acilis" aria-label="Qtahya Platinum Gayrimenkul tanıtımı">
  <div class="ac-sabit">
-  <div class="ac-fon" id="acFon" aria-hidden="true"><img src="img/giris/gece.jpg" alt="" fetchpriority="high"><img src="img/giris/aksam.jpg" alt="" loading="lazy"><img src="img/giris/hava.jpg" alt="" loading="lazy"><img src="img/giris/vito.jpg" alt="" loading="lazy"><img src="img/giris/bina.jpg" alt="" loading="lazy"></div>
+  <div class="ac-fon" id="acFon" aria-hidden="true"><i class="l1"></i><i class="l2"></i><i class="l3"></i><div class="ac-zemin"><div id="acZemin"></div></div><canvas id="acToz"></canvas></div>
   <div class="ac-ort"></div>
   <div class="ac-isik" id="acIsik"></div>
   <div class="ac-gren" aria-hidden="true"></div>
@@ -512,7 +521,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 const gozle=(r=document)=>$$("[data-r]:not(.gor)",r).forEach(el=>io.observe(el));
 
 // Firma tanıtımı: kaydırdıkça ilerler
-const AC=$("#acilis"),AQ=$("#acQ"),AA=$("#acAd"),AI=$("#acIsik"),AL=$("#acIlerle"),ACU=$("#acCubuk"),AS=$$("#acSatir p"),AF=$$("#acFon img"),AB=$("#acBolum"),ABB=$$("#acBolum b"),ABN=$$(".ac-bant");
+const AC=$("#acilis"),AQ=$("#acQ"),AA=$("#acAd"),AI=$("#acIsik"),AL=$("#acIlerle"),ACU=$("#acCubuk"),AS=$$("#acSatir p"),AB=$("#acBolum"),ABB=$$("#acBolum b"),ABN=$$(".ac-bant");
 const ara=(x,a,b)=>Math.min(Math.max((x-a)/(b-a),0),1),yum=t=>1-Math.pow(1-t,3),yum2=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const acAc=()=>AC.classList.add("acik");
 if(document.readyState==="complete")setTimeout(acAc,150);else addEventListener("load",()=>setTimeout(acAc,150));setTimeout(acAc,2500);
@@ -527,6 +536,19 @@ function tunel(p){const dar=innerWidth<700,RX=innerWidth*(dar?.36:.36),RY=innerH
  aday.sort((a,b)=>a[0]-b[0]);const sec=aday.slice(0,TOP.length).map(x=>x[1]);
  TOP.forEach(v=>{const k=sec.find(k=>k.v===v);if(!k&&v.parentNode){v.pause();v.remove();TK.forEach(t=>{if(t.v===v)t.v=null})}});
  sec.forEach(k=>{if(k.v)return;const v=TOP.find(v=>!v.parentNode);if(!v)return;k.v=v;v.src=k.p.video+"#t=3";k.d.insertBefore(v,k.d.querySelector("b"));v.play().catch(()=>{})})}
+const AZ=$("#acZemin"),cam0=p=>ara(p,0,.86)*2600;
+const AT=$("#acToz"),atx=AT.getContext("2d");let ATP=[],atW=0,atH=0,atHiz=0,atSonY=scrollY,atGor=true;
+function atKur(){const d=Math.min(devicePixelRatio||1,2);atW=AT.clientWidth;atH=AT.clientHeight;AT.width=atW*d;AT.height=atH*d;atx.setTransform(d,0,0,d,0,0);
+ ATP=Array.from({length:atW<700?70:150},()=>({x:(Math.random()-.5)*2,y:(Math.random()-.5)*2,z:Math.random()}))}
+function atCiz(){if(!atGor||az||tasarruf)return requestAnimationFrame(atCiz);
+ const dy=scrollY-atSonY;atSonY=scrollY;atHiz+=(Math.max(dy,0)*.00035-atHiz)*.12;const hz=.0016+atHiz;
+ atx.clearRect(0,0,atW,atH);const cx=atW/2,cy=atH*.45;
+ for(const t of ATP){t.z-=hz;if(t.z<=.02){t.z=1;t.x=(Math.random()-.5)*2;t.y=(Math.random()-.5)*2}
+  const k=.35/t.z,x=cx+t.x*atW*k*.5,y=cy+t.y*atH*k*.5;if(x<0||x>atW||y<0||y>atH)continue;
+  const r=Math.min(.4+(1-t.z)*1.9,2.6),a=Math.min((1-t.z)*1.3,1)*.85;
+  atx.fillStyle=`rgba(241,220,166,${a})`;atx.beginPath();atx.arc(x,y,r,0,6.283);atx.fill()}
+ requestAnimationFrame(atCiz)}
+atKur();addEventListener("resize",atKur);new IntersectionObserver(e=>atGor=e[0].isIntersecting).observe(AC);requestAnimationFrame(atCiz);
 let acSon=-1;
 function acCiz(){if(az)return;const top=AC.offsetTop,boy=AC.offsetHeight-innerHeight,p=Math.min(Math.max((scrollY-top)/boy,0),1);if(p===acSon)return;acSon=p;
  ACU.style.transform=`scaleX(${p})`;tunel(p);AL.style.translate=`-50% ${ara(p,0,.05)*20}px`;AL.style.opacity=AC.classList.contains("acik")?1-ara(p,0,.05):"";
@@ -536,9 +558,7 @@ function acCiz(){if(az)return;const top=AC.offsetTop,boy=AC.offsetHeight-innerHe
  AA.style.opacity=1-ara(p,.13,.2);AA.style.transform=`translateY(${-ara(p,.1,.2)*40}px)`;AA.style.filter=`blur(${ara(p,.13,.2)*8}px)`;
  AI.style.opacity=.55+gir*.35-z;AI.style.scale=1+z*3.5;
  AB.style.opacity=ara(p,.18,.22)*(1-ara(p,.8,.86));
- const sahne=[0];AS.forEach((e,i)=>sahne.push(.22+i*.14));
- AF.forEach((im,i)=>{const bas=sahne[i],son=i<AF.length-1?sahne[i+1]:1.2,g=i?ara(p,bas-.04,bas+.02):1,c=i<AF.length-1?ara(p,son-.04,son+.02):ara(p,.84,.96),yer=ara(p,bas-.04,son+.02);
-  im.style.opacity=g*(1-(i<AF.length-1?0:c));im.style.zIndex=i;im.style.transform=`scale(${1.14-yer*.12}) translate(${(i%2?1:-1)*(yer-.5)*2}%,${(yer-.5)*-1.5}%)`});
+ AZ.style.backgroundPosition=`0 ${cam0(p)}px`;
  AS.forEach((e,i)=>{const a=.22+i*.14,g=yum(ara(p,a,a+.06)),c=i<AS.length-1?ara(p,a+.1,a+.135):ara(p,.8,.86);e.style.opacity=Math.min(g*1.4,1)*(1-c);e.style.clipPath=`inset(${(1-g)*100}% 0 0 0)`;e.style.transform=`translateY(${(1-g)*30-c*28}px)`;e.style.filter=`blur(${c*6}px)`;
   ABB[i].style.transform=`scaleY(${ara(p,a,a+.14)})`})}
 addEventListener("scroll",()=>requestAnimationFrame(acCiz),{passive:true});addEventListener("resize",()=>{acSon=-1;acCiz()});acCiz();
