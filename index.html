@@ -317,6 +317,11 @@ dialog::backdrop{background:rgba(3,6,14,.7)}
  .isik button.i-o,.isik button.i-s{top:auto;bottom:12px;translate:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.js [data-r]{opacity:1;transform:none}}
+/* kopya koruması */
+img,video{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
+.filigran{position:relative}
+.filigran::before{content:"";position:absolute;right:14px;bottom:14px;width:46px;height:46px;background:url(img/q.png) center/contain no-repeat;opacity:.55;pointer-events:none;z-index:3}
+.isik .filigran-i{position:absolute;right:calc(50% - min(46vw,600px) + 18px);bottom:calc(8vh + 18px);width:54px;opacity:.55;pointer-events:none}
 </style>
 </head><body>
 <header id="ust"><div class="kap">
@@ -397,7 +402,7 @@ dialog::backdrop{background:rgba(3,6,14,.7)}
   <h2 data-r>Kütahya'da emlakla ilgili <em>her şeyde aktifiz.</em></h2>
   <p data-r>Bir evi yalnızca ilana koymuyoruz. Portföyü yerinde çekiyor, videosunu ve tasarımını kendimiz hazırlıyor, doğru alıcıya ulaşana kadar her kanalda öne çıkarıyoruz.</p>
   <div class="vito" data-r>
-   <video src="video/vito.mp4" poster="img/vito-poster.jpg" controls playsinline muted preload="none" aria-label="Q Class VIP Vito tanıtım videosu"></video>
+   <video controlslist="nodownload noplaybackrate" disablepictureinpicture src="video/vito.mp4" poster="img/vito-poster.jpg" controls playsinline muted preload="none" aria-label="Q Class VIP Vito tanıtım videosu"></video>
    <div><p>Q Class VIP Vito ile müşterilerimizi alıyor, portföyleri birlikte geziyoruz. Yolda ilanları araçtaki ekrandan inceliyor, dijital yatırım analizini beraber yapıyoruz.</p>
     <a class="dug altin" style="margin-top:20px" data-wa="Q Class VIP Vito ile portföy gezisi" href="#">VIP gezi için yazın</a></div>
   </div>
@@ -544,7 +549,7 @@ document.addEventListener("click",e=>{const k=e.target.closest(".kart,[data-ac]"
 // Proje sayfası
 const dl=$("#detay");let gi=0;
 function ac(id){const p=bul(id);if(!p)return;
- const med=p.video?`<video src="${p.video}" poster="${poster(p)}" controls playsinline preload="metadata"></video>`:p.gorsel?`<img src="${kapak(p)}" alt="${esc(p.ad)}">`:"";
+ const med=p.video?`<video src="${p.video}" poster="${poster(p)}" controls controlslist="nodownload noplaybackrate" disablepictureinpicture playsinline preload="metadata"></video>`:p.gorsel?`<img src="${kapak(p)}" alt="${esc(p.ad)}">`:"";
  const G=p.galeri||[];
  dl.innerHTML=`<button class="kapat" aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
  <div class="d-kap${med?"":" medyasiz"}">${med?`<div class="d-film"><div class="d-ortam" style="background-image:url('${poster(p)}')"></div><div class="d-ekran">${med}</div></div>`:""}
@@ -558,7 +563,7 @@ function ac(id){const p=bul(id);if(!p)return;
   ${G.length?`<div class="d-gal"><h3>Fotoğraflar<span>${G.length}</span></h3><div class="galeri">${G.map((g,i)=>`<button data-g="${i}" aria-label="Fotoğraf ${i+1}, büyüt"><img src="${g}" alt="${esc(p.ad)}, fotoğraf ${i+1}" loading="lazy"></button>`).join("")}</div></div>`:""}
   <p class="not">Fiyat, ödeme ve güncel durum bilgisi için bize ulaşın. Görseller temsili olabilir.</p>
  </div></div>
- <div class="isik" hidden role="group" aria-label="Fotoğraf görüntüleyici"><img alt=""><button class="i-k" aria-label="Kapat">×</button><button class="i-o" aria-label="Önceki fotoğraf">‹</button><button class="i-s" aria-label="Sonraki fotoğraf">›</button><span class="i-n"></span></div>`;
+ <div class="isik" hidden role="group" aria-label="Fotoğraf görüntüleyici"><img alt=""><img class="filigran-i" src="img/q.png" alt=""><button class="i-k" aria-label="Kapat">×</button><button class="i-o" aria-label="Önceki fotoğraf">‹</button><button class="i-s" aria-label="Sonraki fotoğraf">›</button><span class="i-n"></span></div>`;
  const isik=$(".isik",dl),gos=i=>{gi=(i+G.length)%G.length;$("img",isik).src=G[gi];$("img",isik).alt=`${p.ad}, fotoğraf ${gi+1}`;$(".i-n",isik).textContent=`${gi+1} / ${G.length}`};
  dl._isikKapat=()=>{isik.hidden=true;$$(".galeri button",dl)[gi]?.focus()};
  dl._gos=d=>gos(gi+d);
@@ -586,12 +591,16 @@ ${F.sahibinden?`<a target="_blank" rel="noopener" href="${esc(F.sahibinden)}">${
 ${F.google?`<a target="_blank" rel="noopener" href="${esc(F.google)}">${ik.yil}<span><small>Google</small>Bizi değerlendirin, yorum bırakın</span></a>`:""}
 <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Gaybi Efendi Cad. No 39 Kütahya")}">${ik.yer}<span><small>Ofis</small>${esc(F.adres)}</span></a>
 <div>${ik.bel}<span><small>Taşınmaz ticareti yetki belgesi</small>No: ${F.yetki}</span></div>`;
-$("#altBilgi").innerHTML=`${esc(F.ad)} · ${esc(F.adres)}<br>Taşınmaz Ticareti Yetki Belgesi No: ${F.yetki} · © ${new Date().getFullYear()}`;
+$("#altBilgi").innerHTML=`${esc(F.ad)} · ${esc(F.adres)}<br>Taşınmaz Ticareti Yetki Belgesi No: ${F.yetki}<br>© ${new Date().getFullYear()} Qtahya Platinum Gayrimenkul. Tüm hakları saklıdır. Sitedeki fotoğraf, video ve metinler izinsiz kopyalanamaz, kullanılamaz.`;
 waBag();gozle();
 
 // Üst çubuk
 const ust=$("#ust"),md=$("#menuDug");addEventListener("scroll",()=>ust.classList.toggle("dolu",scrollY>40),{passive:true});
 md.onclick=()=>{const a=ust.classList.toggle("acik");md.setAttribute("aria-expanded",a);md.setAttribute("aria-label",a?"Menüyü kapat":"Menüyü aç");document.body.classList.toggle("kilit",a)};
 $$("nav a",ust).forEach(a=>a.addEventListener("click",()=>{ust.classList.remove("acik");md.setAttribute("aria-expanded",false);document.body.classList.remove("kilit")}));
+
+/* kopya koruması */
+document.addEventListener("contextmenu",e=>{if(e.target.closest("img,video,.kart,.fk,.hk,.galeri,.isik,.d-film"))e.preventDefault()});
+document.addEventListener("dragstart",e=>{if(e.target.closest("img,video,a"))e.preventDefault()});
 </script>
 </body></html>
