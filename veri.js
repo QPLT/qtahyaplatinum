@@ -16,7 +16,7 @@ window.FIRMA = {
 };
 
 window.PROJELER = [
-  { id: "pera", fon: true, ad: "Metropol Pera Blok", tur: "proje", yer: "Yıldırım Beyazıt Mah.", gorsel: "pera",
+  { id: "pera", fon: true, ad: "Metropol Pera", tur: "proje", yer: "Yıldırım Beyazıt Mah.", gorsel: "pera",
     etiket: "İskân alındı · hemen teslim",
     slogan: "İşte doğru adres.",
     ozet: "İstanbul–Antalya yolu üzerinde, çevre yoluna sıfır prestijli konumda; iskânı alınmış, yaşamın başladığı binada satılık ve kiralık full eşyalı 1+1 ve 2+0 daireler. Teta Mühendislik yapımı.",
