@@ -123,6 +123,7 @@ window.PROJELER = [
     video: "video/koru.mp4", poster: "img/koru/poster.jpg",
     galeri: ["bina","orman","hava2","park","salon","mutfak","yemek","yatak","banyo","balkon"].map(x => "img/koru/" + x + ".jpg"),
     link: [
+      ["Sanal maketi açın", "https://koruelitpark.qtahyaplatinum.com"],
       ["Sahibinden: Kent Ormanı yanında daire", "https://www.sahibinden.com/ilan/emlak-konut-satilik-kent-ormani-yaninda-sehir-manzarali-daire-essiz-manzara-1248835710/detay"],
       ["Sahibinden: Koru Elitpark", "https://www.sahibinden.com/ilan/emlak-konut-satilik-qtahya-platinum-sehrin-gozdesi-koru-elitpark-yasam-basliyor-1295990594/detay"],
       ["Sahibinden: Hayallerinizdeki ev", "https://www.sahibinden.com/ilan/emlak-konut-satilik-qtahya-platinum-hayallerinizdeki-ev-koru-elitpark-1295995231/detay"]
