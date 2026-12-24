@@ -155,6 +155,19 @@ header .dug{min-height:44px;padding:0 20px}
 .one-res:hover img{transform:scale(1)}
 .one h2{font-size:clamp(40px,5vw,72px);margin:16px 0 22px}
 .one p{color:#c9d0dc;max-width:480px}
+/* 3B geziler */
+#uc-boyut{padding:clamp(72px,9vw,128px) 0 clamp(24px,3vw,48px)}
+.ucb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
+.ub{display:block}
+.ub .ek{position:relative;display:block;aspect-ratio:10/13;border-radius:20px;overflow:hidden;background:#02050c;box-shadow:0 0 0 1px var(--c2),0 0 30px rgba(214,174,96,.1);transition:transform .5s var(--e),box-shadow .5s}
+.ub:hover .ek{transform:translateY(-6px);box-shadow:0 0 0 1.5px var(--a),0 0 44px rgba(214,174,96,.28)}
+.ub img,.ub video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ub video{opacity:0;transition:opacity .8s}.ub.oyn video{opacity:1}
+.ub .rz{position:absolute;left:14px;top:14px;padding:5px 12px;border-radius:999px;background:rgba(6,12,26,.86);border:1px solid var(--c2);font:600 13px/1.4 Poppins;color:var(--a1)}
+.ub b{display:block;font:700 clamp(18px,1.6vw,23px)/1.2 Pagella,serif;margin-top:16px}
+.ub small{display:block;font-size:14px;color:var(--s);margin-top:4px}
+.uc-not{margin-top:22px;font-size:13px;color:var(--s)}
+@media(max-width:860px){.ucb{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.ub .ek{border-radius:16px}.ub .rz{left:10px;top:10px}}
 .olcu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:36px 0 38px;border-top:1px solid var(--c)}
 .olcu div{padding:20px 0;border-bottom:1px solid var(--c)}
 .olcu div:nth-child(odd){padding-right:20px}
@@ -378,7 +391,7 @@ img,video{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 </head><body>
 <header id="ust"><div class="kap">
  <a class="logo" href="#acilis" aria-label="Qtahya Platinum Gayrimenkul, başa dön"><img src="img/logo.png" alt="Qtahya Platinum Gayrimenkul" width="1400" height="775"></a>
- <nav aria-label="Ana menü"><a href="#projeler">Projeler</a><a href="#portfoy">Satılık ve kiralık</a><a href="#hizmetler">Hizmetler</a><a href="#hakkimizda">Hakkımızda</a><a href="#iletisim">İletişim</a></nav>
+ <nav aria-label="Ana menü"><a href="#uc-boyut">3B gezin</a><a href="#projeler">Projeler</a><a href="#portfoy">Satılık ve kiralık</a><a href="#hizmetler">Hizmetler</a><a href="#hakkimizda">Hakkımızda</a><a href="#iletisim">İletişim</a></nav>
  <a class="dug altin" data-wa href="#">WhatsApp</a>
  <button id="menuDug" aria-label="Menüyü aç" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h16M4 16h16"/></svg></button>
 </div></header>
@@ -420,12 +433,23 @@ img,video{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
  </div>
 </section>
 
+<section id="uc-boyut"><div class="kap">
+ <div class="bas"><h2 data-r>Daireleri <em>3B gezin.</em></h2><p data-r style="--d:.1s">Binayı çevirin, katını seçin, dairenin içinde oda oda dolaşın. Telefonunuzdan da açılır.</p></div>
+ <div class="ucb">
+ <a class="ub" data-r href="https://koruelitpark.qtahyaplatinum.com/maket.html"><span class="ek"><img src="img/3b/koru-site.jpg" alt="Koru Elitpark, 3B site görünümü" loading="lazy"><video data-src="video/3b/koru-site.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="rz">3B</span></span><b>Koru Elitpark sitesi</b><small>Blokları her yönden görün</small></a>
+ <a class="ub" data-r href="https://koruelitpark.qtahyaplatinum.com/#B1-4/360"><span class="ek"><img src="img/3b/koru-daire.jpg" alt="Koru Elitpark 3+1 daire, 3B salon" loading="lazy"><video data-src="video/3b/koru-daire.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="rz">3B</span></span><b>Koru Elitpark dairesi</b><small>3+1 dairenin içinde yürüyün</small></a>
+ <a class="ub" data-r href="https://pera.qtahyaplatinum.com/#bina"><span class="ek"><img src="img/3b/pera-bina.jpg" alt="Metropol Pera, 3B bina görünümü" loading="lazy"><video data-src="video/3b/pera-bina.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="rz">3B</span></span><b>Metropol Pera binası</b><small>Katları açın, dairenizi seçin</small></a>
+ <a class="ub" data-r href="https://pera.qtahyaplatinum.com/#daire-39/3b"><span class="ek"><img src="img/3b/pera-daire.jpg" alt="Metropol Pera 2+0 daire, 3B salon" loading="lazy"><video data-src="video/3b/pera-daire.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="rz">3B</span></span><b>Metropol Pera dairesi</b><small>2+0 dairenin odalarını gezin</small></a>
+ </div>
+ <p class="uc-not">3B görüntüler temsilidir.</p>
+</div></section>
+
 <section id="one-koru" style="padding-top:clamp(40px,6vw,80px)"><div class="kap one">
  <div class="one-res" data-r><img style="object-position:50% 0" src="img/p/koru-one.jpg" alt="Koru Elitpark, havadan görünüm" loading="lazy"></div>
  <div data-r style="--d:.12s">
   <p class="kucuk">Öne çıkan proje · Yaşam başladı</p>
   <h2>Koru Elitpark</h2>
-  <p>Kent Ormanı'nın hemen dibinde, iskânı alınmış site. Dairenizi bloktan seçin, içinde yürüyün, 360° turla ve gerçek fotoğraflarla gezin.</p>
+  <p>Kent Ormanı'nın hemen dibinde, iskânı alınmış site. Dairenizi bloktan seçin, içinde yürüyün, 3B turla ve gerçek fotoğraflarla gezin.</p>
   <dl class="olcu">
    <div><dt>Daire tipi</dt><dd>3+1 ve 4+1</dd></div>
    <div><dt>Net alan</dt><dd>112–170 m²</dd></div>
@@ -441,14 +465,14 @@ img,video{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
  <div data-r style="--d:.12s">
   <p class="kucuk">Öne çıkan proje · İskân alındı</p>
   <h2>Metropol Pera</h2>
-  <p>İskânı alınmış binada 14 daire satışta. Katınızı seçin, daireleri plan üzerinde, 3D turla ve gerçek fotoğraflarla gezin. Ana yol üzerinde, Teta Mühendislik yapımı.</p>
+  <p>İskânı alınmış binada 14 daire satışta. Katınızı seçin, daireleri plan üzerinde, 3B turla ve gerçek fotoğraflarla gezin. Ana yol üzerinde, Teta Mühendislik yapımı.</p>
   <dl class="olcu">
    <div><dt>Daire tipi</dt><dd>1+1 ve 2+0</dd></div>
    <div><dt>Alan</dt><dd>49,5–65,5 m²</dd></div>
    <div><dt>Kira getirisi, 1+1</dt><dd>30.000 TL / ay</dd></div>
    <div><dt>Kira getirisi, 2+0</dt><dd>35.000 TL / ay</dd></div>
   </dl>
-  <div class="dugler"><a class="dug altin" href="https://pera.qtahyaplatinum.com">Sanal maketi açın</a><a class="dug cizgi" href="#pera" data-ac="pera">Projeyi inceleyin</a></div>
+  <div class="dugler"><a class="dug altin" href="https://pera.qtahyaplatinum.com/#bina">3B binayı gezin</a><a class="dug cizgi" href="#pera" data-ac="pera">Projeyi inceleyin</a></div>
  </div>
 </div></section>
 
@@ -483,7 +507,7 @@ img,video{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
  </div>
  <ol class="hiz">
   <li data-r><h3>Q Class VIP Vito</h3><p>Seçtiğiniz portföyleri VIP araçla birlikte geziyor, ilanları ve yatırım analizini yolda araçtaki ekrandan beraber inceliyoruz.</p></li>
-  <li data-r><h3>Gezilebilir proje siteleri</h3><p>Projeleri internette gezilebilir hale getiriyoruz. Daireleri plan üzerinde seçip 3D turla ve gerçek fotoğraflarla incelemek mümkün.</p><a class="ok" target="_blank" rel="noopener" href="https://koruelitpark.qtahyaplatinum.com">Koru Elitpark örneğini açın <span aria-hidden="true">→</span></a><br><a class="ok" target="_blank" rel="noopener" href="https://pera.qtahyaplatinum.com">Metropol Pera örneğini açın <span aria-hidden="true">→</span></a></li>
+  <li data-r><h3>Gezilebilir proje siteleri</h3><p>Projeleri internette gezilebilir hâle getiriyoruz. Daireleri plan üzerinde seçip 3B turla ve gerçek fotoğraflarla incelemek mümkün.</p><a class="ok" target="_blank" rel="noopener" href="https://koruelitpark.qtahyaplatinum.com">Koru Elitpark örneğini açın <span aria-hidden="true">→</span></a><br><a class="ok" target="_blank" rel="noopener" href="https://pera.qtahyaplatinum.com">Metropol Pera örneğini açın <span aria-hidden="true">→</span></a></li>
   <li data-r><h3>Yapay zekâ ile tanıtım</h3><p>Tanıtım metinlerini, görselleri ve sunumları yapay zekâ araçlarıyla hızlı ve özenli şekilde hazırlıyoruz.</p></li>
   <li data-r><h3>Video ve tasarım</h3><p>Her portföy için kendi çektiğimiz, kurguladığımız tanıtım videoları ve markaya uygun tasarımlar üretiyoruz.</p></li>
   <li data-r><h3>Dopingli ilanlar</h3><p>İlanlarımızı Sahibinden'de doping ile öne çıkararak daha çok alıcıya ulaştırıyoruz.</p><a class="ok" target="_blank" rel="noopener" href="https://qtahyaplatinumgayrimenkul.sahibinden.com">Sahibinden mağazamız <span aria-hidden="true">→</span></a></li>
@@ -704,6 +728,10 @@ ${F.google?`<a target="_blank" rel="noopener" href="${esc(F.google)}">${ik.yil}<
 <div>${ik.bel}<span><small>Taşınmaz ticareti yetki belgesi</small>No: ${F.yetki}</span></div>`;
 $("#altBilgi").innerHTML=`${esc(F.ad)} · ${esc(F.adres)}<br>Taşınmaz Ticareti Yetki Belgesi No: ${F.yetki}<br>© ${new Date().getFullYear()} Qtahya Platinum Gayrimenkul. Tüm hakları saklıdır. Sitedeki fotoğraf, video ve metinler izinsiz kopyalanamaz, kullanılamaz.`;
 waBag();gozle();
+
+// 3B kartları: yalnız ekrandayken oynar
+const UIO=new IntersectionObserver(es=>es.forEach(e=>{const k=e.target,v=$("video",k);if(e.isIntersecting&&!tasarruf){if(!v.src)v.src=v.dataset.src;v.play().then(()=>k.classList.add("oyn")).catch(()=>{})}else v.pause()}),{threshold:.35});
+$$(".ub").forEach(k=>UIO.observe(k));
 
 // Üst çubuk
 const ust=$("#ust"),md=$("#menuDug");addEventListener("scroll",()=>ust.classList.toggle("dolu",scrollY>40),{passive:true});

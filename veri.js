@@ -26,12 +26,12 @@ window.PROJELER = [
       "Full eşyalı daireler: ankastre set ve beyaz eşyalar, özel tasarım iç mimari",
       "Isıcamlı giyotin balkon, yerden ısıtma",
       "Kira getirisi: 1+1 aylık 30.000 TL, 2+0 aylık 35.000 TL",
-      "Daireleri plan üzerinde, 3D turla ve gerçek fotoğraflarla inceleyin"
+      "Daireleri plan üzerinde, 3B turla ve gerçek fotoğraflarla inceleyin"
     ],
     video: "video/pera.mp4", poster: "img/pera/poster.jpg",
     galeri: ["bina","gece","salon","mutfak","salon2","banyo","yatak","dolap","balkon"].map(x => "img/pera/" + x + ".jpg"),
     link: [
-      ["Sanal maketi açın", "https://pera.qtahyaplatinum.com"],
+      ["3B binayı gezin", "https://pera.qtahyaplatinum.com/#bina"],
       ["Sahibinden: satılık", "https://www.sahibinden.com/ilan/emlak-konut-satilik-qtahya-platinum-kutahya-nin-en-iyisi-metropol-pera-satista-1324244191/detay"],
       ["Sahibinden: kiralık daire", "https://www.sahibinden.com/ilan/emlak-konut-kiralik-qtahya-platinum-perada-giyotin-camli-somineli-klimali-daire-1356835881/detay"],
       ["Sahibinden: kiralık daire 2", "https://www.sahibinden.com/ilan/emlak-konut-kiralik-qtahya-platinum-perada-giyotin-camli-somineli-klimali-kiralik-1335719166/detay"],
@@ -123,7 +123,7 @@ window.PROJELER = [
     video: "video/koru.mp4", poster: "img/koru/poster.jpg",
     galeri: ["bina","orman","hava2","park","salon","mutfak","yemek","yatak","banyo","balkon"].map(x => "img/koru/" + x + ".jpg"),
     link: [
-      ["Sanal maketi açın", "https://koruelitpark.qtahyaplatinum.com"],
+      ["3B siteyi gezin", "https://koruelitpark.qtahyaplatinum.com"],
       ["Sahibinden: Kent Ormanı yanında daire", "https://www.sahibinden.com/ilan/emlak-konut-satilik-kent-ormani-yaninda-sehir-manzarali-daire-essiz-manzara-1248835710/detay"],
       ["Sahibinden: Koru Elitpark", "https://www.sahibinden.com/ilan/emlak-konut-satilik-qtahya-platinum-sehrin-gozdesi-koru-elitpark-yasam-basliyor-1295990594/detay"],
       ["Sahibinden: Hayallerinizdeki ev", "https://www.sahibinden.com/ilan/emlak-konut-satilik-qtahya-platinum-hayallerinizdeki-ev-koru-elitpark-1295995231/detay"]
