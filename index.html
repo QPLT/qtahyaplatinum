@@ -558,7 +558,7 @@ const F=window.FIRMA,P=window.PROJELER,$=(s,r=document)=>r.querySelector(s),$$=(
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const wa=konu=>`https://wa.me/${F.whatsapp}?text=${encodeURIComponent(konu?`Merhaba, ${konu} hakkında bilgi almak istiyorum.`:"Merhaba, bilgi almak istiyorum.")}`;
 const WAI='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>';
-const bul=id=>P.find(p=>p.id===id),kapak=p=>p.gorsel?`img/p/${p.gorsel}.jpg`:"",poster=p=>p.poster||kapak(p);
+const dz=()=>history.state?.d||0,bul=id=>P.find(p=>p.id===id),kapak=p=>p.gorsel?`img/p/${p.gorsel}.jpg`:"",poster=p=>p.poster||kapak(p);
 const ince=matchMedia("(hover:hover) and (pointer:fine)").matches,az=matchMedia("(prefers-reduced-motion:reduce)").matches,tasarruf=az||!!navigator.connection?.saveData;
 const telNo="+90"+F.telefon.replace(/\D/g,"").replace(/^0/,"");
 const waBag=(r=document)=>$$("[data-wa]",r).forEach(a=>{a.href=wa(a.dataset.wa);a.target="_blank";a.rel="noopener"});
@@ -700,17 +700,21 @@ function ac(id){const p=bul(id);if(!p)return;
  </div></div>
  <div class="isik" hidden role="group" aria-label="Fotoğraf görüntüleyici"><img alt=""><button class="i-k" aria-label="Kapat">×</button><button class="i-o" aria-label="Önceki fotoğraf">‹</button><button class="i-s" aria-label="Sonraki fotoğraf">›</button><span class="i-n"></span></div>`;
  const isik=$(".isik",dl),gos=i=>{gi=(i+G.length)%G.length;$("img",isik).src=G[gi];$("img",isik).alt=`${p.ad}, fotoğraf ${gi+1}`;$(".i-n",isik).textContent=`${gi+1} / ${G.length}`};
- dl._isikKapat=()=>{isik.hidden=true;$$(".galeri button",dl)[gi]?.focus()};
+ dl._isikGizle=()=>{isik.hidden=true;$$(".galeri button",dl)[gi]?.focus()};dl._isikKapat=()=>dz()>1?history.back():dl._isikGizle();
  dl._gos=d=>gos(gi+d);
- $$(".galeri button",dl).forEach(b=>b.onclick=()=>{gos(+b.dataset.g);isik.hidden=false;$(".i-k",isik).focus()});
+ $$(".galeri button",dl).forEach(b=>b.onclick=()=>{gos(+b.dataset.g);isik.hidden=false;history.pushState({d:2},"",location.hash);$(".i-k",isik).focus()});
  $(".i-k",isik).onclick=dl._isikKapat;$(".i-o",isik).onclick=()=>gos(gi-1);$(".i-s",isik).onclick=()=>gos(gi+1);
  let x0=null;isik.addEventListener("pointerdown",e=>{x0=e.clientX});isik.addEventListener("pointerup",e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>50)gos(gi+(d<0?1:-1))});
  $(".kapat",dl).onclick=()=>dl.close();
- document.body.classList.add("kilit");dl.showModal();filmDur(true);kartDur(true);dl.scrollTop=0;$(".kapat",dl).focus();history.replaceState(null,"","#"+id)}
+ document.body.classList.add("kilit");dl.showModal();filmDur(true);kartDur(true);dl.scrollTop=0;$(".kapat",dl).focus();history[dz()||history.state?.q?"replaceState":"pushState"]({d:1},"","#"+id)}
+// Geri tuşu: fotoğraf > proje penceresi > sayfa, her birine bir kayıt
+let taban=0,qKapat=null;
+addEventListener("popstate",()=>{const s=history.state,d=dz(),i=$(".isik",dl);if(!s?.q)qKapat?.();if(d<2&&i&&!i.hidden)dl._isikGizle();if(d<1&&dl.open)dl.close();else if(d&&!dl.open&&bul(location.hash.slice(1)))ac(location.hash.slice(1))});
 dl.addEventListener("cancel",e=>{const i=$(".isik",dl);if(i&&!i.hidden){e.preventDefault();dl._isikKapat()}});
 dl.addEventListener("keydown",e=>{const i=$(".isik",dl);if(i&&!i.hidden&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){e.preventDefault();dl._gos(e.key==="ArrowLeft"?-1:1)}});
-dl.addEventListener("close",()=>{$("video",dl)?.pause();document.body.classList.remove("kilit");history.replaceState(null,"",location.pathname);filmDur(false);kartDur(false)});
-const ilk=location.hash.slice(1);if(bul(ilk))ac(ilk);
+dl.addEventListener("close",()=>{$("video",dl)?.pause();document.body.classList.remove("kilit");if(dz()>taban)history.go(taban-dz());else if(bul(location.hash.slice(1))){taban=0;history.replaceState(null,"",location.pathname)}filmDur(false);kartDur(false)});
+const ilk=location.hash.slice(1);if(bul(ilk)){if(!dz()){taban=1;history.replaceState({d:1},"",location.hash)}ac(ilk)}
+window.QASIST={site:"ana",z:36,alt:88,git:id=>ac(id),ac:k=>{qKapat=()=>{qKapat=null;k()};history.pushState({q:1},"",location.pathname+location.search+location.hash);return()=>{qKapat=null;setTimeout(()=>{if(history.state?.q)history.back()})}}};
 
 // Hakkımızda, kanallar, iletişim
 const say=t=>P.filter(p=>t.includes(p.tur)).length;
@@ -742,4 +746,5 @@ $$("nav a",ust).forEach(a=>a.addEventListener("click",()=>{ust.classList.remove(
 document.addEventListener("contextmenu",e=>{if(e.target.closest("img,video,.kart,.fk,.hk,.galeri,.isik,.d-film"))e.preventDefault()});
 document.addEventListener("dragstart",e=>{if(e.target.closest("img,video,a"))e.preventDefault()});
 </script>
+<script src="q-asist.js?v=1" defer></script>
 </body></html>
