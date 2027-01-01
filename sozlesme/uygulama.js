@@ -1,5 +1,5 @@
 // Q Kira Sözleşmesi · müşteri ön bilgi formu ve ofis modu.
-// Bilgiler yalnızca bu cihazda (localStorage) tutulur; hiçbir sunucuya gönderilmez.
+// Bilgiler yalnızca bu cihazda (localStorage) tutulur; site bir sunucuya göndermez. Müşteri isterse onaylayıp WhatsApp ile kendisi yollar.
 (function () {
   "use strict";
   var S = window.QSABLON, Q = window.QAYAR || {}, WA = "905393002407";
@@ -246,7 +246,7 @@
       ekran.append(el("div", { "class": "kart kvkk" }, [
         el("p", { "class": "adimad", text: "KİŞİSEL VERİLERİNİZ" }),
         el("p", { text: "Veri sorumlusu QTAHYA PLATINUM GAYRİMENKUL'dür (Gaybi Efendi Mah. Gaybi Efendi Cad. No:39 Merkez/Kütahya). Bu formdaki bilgiler " + (R ? R.amac : "yalnızca kira sözleşmesinin kurulması ve yürütülmesi amacıyla") + " işlenir (KVKK md. 5/2-c)." }),
-        el("p", { text: "Yazdıklarınız internete gönderilmez; yalnızca bu cihazda tutulur. Sözleşmeyi PDF olarak kaydedip ofisimize getirdiğinizde ya da kendiniz gönderdiğinizde bize ulaşır. " + (R ? R.ucuncu : "Kefilinizin bilgilerini girmeden önce ona haber verin.") + " KVKK md. 11'deki haklarınız için 0539 300 24 07." }),
+        el("p", { text: "Yazdıklarınız siz göndermedikçe yalnızca bu cihazda tutulur. Form bitince isterseniz ayrıca onay vererek WhatsApp ile gönderirsiniz ya da PDF olarak ofisimize getirirsiniz. " + (R ? R.ucuncu : "Kefilinizin bilgilerini girmeden önce ona haber verin.") + " KVKK md. 11'deki haklarınız için 0539 300 24 07." }),
         el("label", { "class": "onay", "for": "kvkk" }, [kv, el("span", { text: "Bilgilendirme metnini okudum. Bilgilerimin sözleşme amacıyla kullanılmasını kabul ediyorum." })])
       ]));
       butonlar([{ t: V._adim > 0 ? "Kaldığım yerden devam et" : "Başlayalım", f: function () {
@@ -294,8 +294,9 @@
         el("ul", { "class": "liste" }, (R ? R.getir : ["Kimliğiniz (eşinizin de, evliyseniz)", "Kefiliniz kimliğiyle birlikte; kefil evliyse eşinin de imzası gerekir", "İlk ay kirası ve depozito için banka bilgileriniz"]).map(function (x) { return el("li", { text: x }); })),
         el("p", { "class": "not", text: R ? R.not : "Sözleşme ofisimizde birlikte okunur; senetler ve ıslak imzalar orada tamamlanır. Tahliye taahhütnamesi daireyi teslim aldıktan sonra ayrı bir günde imzalanır." })
       ]),
+      gonderKart(R),
       el("div", { "class": "sutun" }, [
-        el("a", { "class": "btn", href: "https://wa.me/" + WA + "?text=" + encodeURIComponent(mesaj), target: "_blank", rel: "noopener" }, ["Ofisten randevu al"]),
+        el("a", { "class": "btn ikincil", href: "https://wa.me/" + WA + "?text=" + encodeURIComponent(mesaj), target: "_blank", rel: "noopener" }, ["Bilgi göndermeden randevu al"]),
         el("button", { type: "button", "class": "btn ikincil", on: { click: function () { onizle(R ? R.belge : "sozlesme"); } } }, [R ? "Belgemi görüntüle / PDF kaydet" : "Sözleşmemi görüntüle / PDF kaydet"]),
         el("button", { type: "button", "class": "btn sade", on: { click: function () { git(KON); } } }, ["Bilgilerimi düzelt"]),
         el("button", { type: "button", "class": "btn sade", on: { click: function () {
@@ -304,6 +305,68 @@
       ]),
       el("p", { "class": "not", html: "QTAHYA PLATINUM GAYRİMENKUL · Gaybi Efendi Mah. Gaybi Efendi Cad. No:39 Merkez/Kütahya<br>0539 300 24 07 · Yetki belgesi no 4300268" })
     ]));
+  }
+
+  // --- Müşteri bilgisinin WhatsApp mesajı -----------------------------------
+  // Kimlik bilgisi web adresine konmaz: uygulama doğrudan açılır (whatsapp://), olmazsa metin kopyalanır.
+  function formAdi(rol) { return "Q FORM · " + (rol ? { satici: "SATICI", alici: "ALICI" }[rol] : "KİRACI"); }
+  // Kiracı ve kefilde aynı adlı alanlar var ("Ad soyad"); mesajda karışmasın.
+  function mesajEtiket(f) { return (/^kefil_/.test(f.k) ? "Kefil · " : "") + f.etiket; }
+  function rolAlanlari(rol) {
+    return alanlar.filter(function (f) { return rol ? Q.roller[rol].adimlar.some(function (a) { return a.k.indexOf(f.k) >= 0; }) : musteriMi(f); });
+  }
+  function bilgiMesaji() {
+    var s = [formAdi(ROL), "Merhaba, ön bilgilerim aşağıda. İmza için ofisinizden randevu almak istiyorum."];
+    if (!Q.roller && deger("tasinmaz_adres")) s.push("Daire: " + deger("tasinmaz_adres"));
+    s.push("");
+    rolAlanlari(ROL).forEach(function (f) {
+      var v = deger(f.k).trim().replace(/\s*\n\s*/g, ", "); if (!v) return;
+      s.push("• " + mesajEtiket(f) + ": " + (tur(f.k) === "date" ? tarihGoster(v) : v));
+    });
+    s.push("", "Bu bilgileri sözleşmemin hazırlanması için WhatsApp ile göndermeyi kabul ettim.");
+    return s.join("\n");
+  }
+  // Ofis: yapıştırılan mesajdan yalnız müşterinin doldurabildiği alanları okur; fiyat, komisyon gibi alanlar değişmez.
+  function mesajOku(metin) {
+    var roller = Q.roller ? Object.keys(Q.roller) : [""], rol = null;
+    roller.forEach(function (r) { if (metin.indexOf(formAdi(r)) >= 0) rol = r; });
+    if (rol === null) return null;
+    var o = {}, liste = rolAlanlari(rol);
+    metin.split(/\r?\n/).forEach(function (l) {
+      l = l.replace(/^[\s•*-]+/, "");
+      liste.forEach(function (f) {
+        var bas = mesajEtiket(f) + ":"; if (l.indexOf(bas) !== 0) return;
+        var v = l.slice(bas.length).trim(), m = tur(f.k) === "date" && /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(v);
+        if (v) o[f.k] = m ? m[3] + "-" + m[2] + "-" + m[1] : v;
+      });
+    });
+    return o;
+  }
+  function gonderKart(R) {
+    var on = el("input", { type: "checkbox", id: "gonderOnay" }), durum = el("p", { "class": "not", role: "status" });
+    var lab = el("label", { "class": "onay", "for": "gonderOnay" }, [on, el("span", { text: "Yukarıda doldurduğum bilgilerin, T.C. kimlik numaraları dâhil, WhatsApp üzerinden Qtahya Platinum'a gönderilmesini kabul ediyorum. " + (R ? "Bilgisini yazdığım başka biri varsa ona haber verdim." : "Kefilime ve bilgisini yazdığım diğer kişilere haber verdim.") })]);
+    on.addEventListener("change", function () { if (on.checked) { lab.style.color = ""; durum.textContent = ""; } });
+    function onayli() {
+      if (on.checked) return true;
+      lab.style.color = "#ff8a7a"; durum.textContent = "Göndermek için önce onay kutusunu işaretleyin."; on.focus(); return false;
+    }
+    return el("div", { "class": "kart", style: "text-align:left;margin-top:24px" }, [
+      el("p", { "class": "adimad", text: "BİLGİLERİNİZİ OFİSE GÖNDERİN" }),
+      el("p", { "class": "alt", text: "Siz gelmeden belgelerinizi hazırlayalım. WhatsApp açılınca mesajı kontrol edip “Gönder”e basın." }),
+      lab,
+      el("button", { type: "button", "class": "btn", style: "width:100%;margin-top:14px", on: { click: function () {
+        if (!onayli()) return;
+        durum.textContent = "WhatsApp açılınca “Gönder”e basın. Açılmadıysa aşağıdaki düğmeyi kullanın.";
+        el("a", { href: "whatsapp://send?phone=" + WA + "&text=" + encodeURIComponent(bilgiMesaji()) }).click();
+      } } }, ["Bilgilerimi ofise gönder"]),
+      el("button", { type: "button", "class": "btn sade", style: "width:100%;margin-top:10px", on: { click: function () {
+        if (!onayli()) return;
+        var git = function () { durum.innerHTML = ""; durum.append("Metin kopyalandı. ", el("a", { href: "https://wa.me/" + WA, target: "_blank", rel: "noopener", style: "color:var(--a)" }, ["Ofisin WhatsApp sohbetini açın"]), ", yapıştırıp gönderin."); };
+        var olmadi = function () { durum.textContent = "Metin kopyalanamadı. Belgenizi PDF olarak kaydedip gönderebilirsiniz."; };
+        if (navigator.clipboard) navigator.clipboard.writeText(bilgiMesaji()).then(git, olmadi); else olmadi();
+      } } }, ["WhatsApp açılmadı mı? Metni kopyala"]),
+      durum
+    ]);
   }
 
   // --- Ofis modu ---------------------------------------------------------
@@ -337,7 +400,18 @@
         } } }, [rk ? Q.roller[rk].baglantiAd : "Oluştur ve kopyala"]);
       })), el("div", { style: "margin-top:10px" }, [bag])
     ]));
+    var gelen = el("textarea", { rows: "5", "aria-label": "Müşteriden gelen mesaj", placeholder: "Mesajı buraya yapıştırın", style: "width:100%;margin-top:10px" });
     ekran.append(el("p", { "class": "grup-baslik", text: "Müşteriden gelen bilgiler" }), el("div", { "class": "kart" }, [
+      el("p", { "class": "alt", text: "WhatsApp'tan gelen “Q FORM” mesajının tamamını kopyalayıp buraya yapıştırın; alanlar kendiliğinden dolar." }),
+      gelen,
+      el("button", { type: "button", "class": "btn ikincil", style: "margin:10px 0 22px;width:100%", on: { click: function () {
+        var o = mesajOku(gelen.value);
+        if (!o) { alert(gelen.value.indexOf("Q FORM") >= 0 ? "Bu mesaj diğer forma ait. Üstteki Kiralık / Satılık sekmesinden doğru ekranı açın." : "Mesajda “Q FORM” başlığı bulunamadı. Mesajın tamamını kopyalayın."); return; }
+        var k = Object.keys(o), fark = k.filter(function (x) { return V[x] && V[x] !== o[x]; });
+        if (!k.length) { alert("Mesajda okunabilen bilgi bulunamadı."); return; }
+        if (fark.length && !confirm("Şu alanlarda farklı bilgi var, üzerine yazılsın mı?\n• " + fark.map(function (x) { return alanK[x].etiket; }).join("\n• "))) return;
+        k.forEach(function (x) { V[x] = o[x]; }); kaydet(); ciz(); alert(k.length + " alan dolduruldu. Kimlikle karşılaştırıp kontrol edin.");
+      } } }, ["Mesajdaki bilgileri forma aktar"]),
       el("p", { "class": "alt", text: "Müşteri aynı cihazda doldurduysa bilgilerini buraya aktarabilirsiniz." }),
       el("button", { type: "button", "class": "btn sade", style: "margin-top:10px;width:100%", on: { click: function () {
         try { var m = JSON.parse(localStorage.getItem(MKEY) || "{}"); var n = 0;
