@@ -390,10 +390,24 @@ img,video{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 .tk{box-shadow:0 14px 34px rgba(0,0,0,.45)}
 }
 </style>
+<style>
+.satf{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
+.satf h2{font-size:clamp(38px,4.6vw,68px)}.satf .yan p{color:#cdd3dd;margin-top:22px;max-width:44ch}
+.satf form{display:grid;grid-template-columns:1fr 1fr;gap:20px;background:var(--g2);border:1px solid var(--c2);border-radius:24px;padding:clamp(22px,3vw,40px)}
+.satf .tum{grid-column:1/-1}.satf label,.satf legend{display:block;font:500 14px/1.4 Poppins;color:var(--a1);margin-bottom:8px;padding:0}
+.satf fieldset{border:0;min-width:0}.satf input[type=text],.satf textarea{width:100%;min-height:52px;padding:13px 16px;border-radius:14px;border:1px solid var(--c2);background:var(--g3);color:var(--y);font:400 16px/1.4 Poppins}
+.satf textarea{min-height:96px;resize:vertical}.satf ::placeholder{color:#a1aaba}.satf [aria-invalid=true]{border-color:#ff9d8a}
+.satf .sec{display:flex;flex-wrap:wrap;gap:10px}.satf .sec label{margin:0;position:relative;cursor:pointer}.satf .sec input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.satf .sec span{display:flex;align-items:center;min-height:46px;padding:0 20px;border:1px solid var(--c2);border-radius:999px;color:var(--y);font:400 15px Poppins}.satf .sec input:checked+span{background:var(--a);border-color:var(--a);color:#0a1222;font-weight:500}.satf .sec input:focus-visible+span{outline:2px solid var(--a1);outline-offset:3px}
+.satf .konum{width:100%;margin-bottom:10px;border:1px solid var(--a);color:var(--a1);background:none;cursor:pointer}.satf .konum:disabled{opacity:.6}#sf-son{color:var(--a1);font-size:16px}.satf .hata{color:#ffb4a5;font-size:14px;margin-top:6px}.satf .hata:empty{display:none}.satf .bilgi{font-size:14px;color:#b9c1cf}.satf .dug{width:100%}
+.form-acik #qaD,.form-acik .wa-sabit{visibility:hidden!important}
+header nav a{white-space:nowrap}@media(min-width:861px) and (max-width:1240px){header nav{gap:16px!important}header nav a{font-size:13px!important}}
+@media(max-width:860px){.satf{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.satf form{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head><body>
 <header id="ust"><div class="kap">
  <a class="logo" href="#acilis" aria-label="Qtahya Platinum Gayrimenkul, başa dön"><img src="img/logo.png" alt="Qtahya Platinum Gayrimenkul" width="1400" height="775"></a>
- <nav aria-label="Ana menü"><a href="#uc-boyut">3B gezin</a><a href="#projeler">Projeler</a><a href="#portfoy">Satılık ve kiralık</a><a href="#hizmetler">Hizmetler</a><a href="#hakkimizda">Hakkımızda</a><a href="#iletisim">İletişim</a></nav>
+ <nav aria-label="Ana menü"><a href="#uc-boyut">3B gezin</a><a href="#projeler">Projeler</a><a href="#portfoy">Satılık ve kiralık</a><a href="#hizmetler">Hizmetler</a><a href="#evinizi-satin">Evinizi satalım</a><a href="#hakkimizda">Hakkımızda</a><a href="#iletisim">İletişim</a></nav>
  <a class="dug altin" data-wa href="#">WhatsApp</a>
  <button id="menuDug" aria-label="Menüyü aç" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h16M4 16h16"/></svg></button>
 </div></header>
@@ -515,6 +529,26 @@ img,video{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
   <li data-r><h3>Dopingli ilanlar</h3><p>İlanlarımızı Sahibinden'de doping ile öne çıkararak daha çok alıcıya ulaştırıyoruz.</p><a class="ok" target="_blank" rel="noopener" href="https://qtahyaplatinumgayrimenkul.sahibinden.com">Sahibinden mağazamız <span aria-hidden="true">→</span></a></li>
   <li data-r><h3>Instagram sponsorlu reklam</h3><p>Portföy videolarımızı Instagram'da sponsorlu reklamlarla Kütahya'daki doğru kitleye gösteriyoruz.</p><a class="ok" target="_blank" rel="noopener" href="https://www.instagram.com/kutahyaemlakciniz/">Satılık videolarımız: @kutahyaemlakciniz <span aria-hidden="true">→</span></a></li>
  </ol>
+</div></section>
+
+<section id="evinizi-satin" style="padding-top:0"><div class="kap satf">
+ <div class="yan" data-r><h2>Evinizi <em>bize anlatın.</em></h2><p>Satmak ya da kiraya vermek istediğiniz yerin kısa bilgisini yazın. Yerinde görmek için size dönelim.</p><p>Gönder’e bastığınızda yazdıklarınız WhatsApp’ta hazır mesaj olarak açılır. Fotoğraflarınızı da oradan ekleyebilirsiniz.</p></div>
+ <form id="satForm" novalidate data-r style="scroll-margin-top:110px">
+  <fieldset class="tum"><legend>Ne yapmak istiyorsunuz?</legend><div class="sec"><label><input type="radio" name="islem" value="Satmak" checked><span>Satmak</span></label><label><input type="radio" name="islem" value="Kiraya vermek"><span>Kiraya vermek</span></label></div></fieldset>
+  <fieldset class="tum"><legend>Mülkünüz</legend><div class="sec"><label><input type="radio" name="tur" value="Daire" checked><span>Daire</span></label><label><input type="radio" name="tur" value="Villa"><span>Villa</span></label><label><input type="radio" name="tur" value="Arsa"><span>Arsa</span></label><label><input type="radio" name="tur" value="İş yeri"><span>İş yeri</span></label></div></fieldset>
+  <div class="tum"><label for="sf-yer">Mahalle ve yeri</label><input type="text" id="sf-yer" name="yer" maxlength="120" placeholder="Örnek: Sporkent, parkın yanı" required aria-describedby="sf-yer-h"><p class="hata" id="sf-yer-h" role="alert"></p></div>
+  <div class="tum"><label for="sf-konum">Net konum</label><button class="dug konum" type="button" id="sf-kb">Konumumu ekle</button><input type="text" id="sf-konum" name="konum" maxlength="300" placeholder="Harita bağlantısı ya da adres" required aria-describedby="sf-konum-h sf-konum-b"><p class="bilgi" id="sf-konum-b" role="status" style="margin-top:6px">Mülkün başındaysanız düğmeye basın. Değilseniz harita bağlantısını ya da kapı numarasıyla açık adresi yazın.</p><p class="hata" id="sf-konum-h" role="alert"></p></div>
+  <div><label for="sf-oda">Oda sayısı</label><input type="text" id="sf-oda" name="oda" maxlength="120" placeholder="Örnek: 3+1" required aria-describedby="sf-oda-h"><p class="hata" id="sf-oda-h" role="alert"></p></div><div><label for="sf-m2">Metrekare</label><input type="text" id="sf-m2" name="m2" maxlength="120" placeholder="Örnek: 120" required aria-describedby="sf-m2-h" inputmode="numeric"><p class="hata" id="sf-m2-h" role="alert"></p></div>
+  <div><label for="sf-kat">Bulunduğu kat</label><input type="text" id="sf-kat" name="kat" maxlength="120" placeholder="Örnek: 2. kat" required aria-describedby="sf-kat-h"><p class="hata" id="sf-kat-h" role="alert"></p></div><div><label for="sf-fiyat" id="sf-fl">Düşündüğünüz fiyat</label><input type="text" id="sf-fiyat" name="fiyat" maxlength="120" placeholder="Örnek: 4.500.000 TL" required aria-describedby="sf-fiyat-h"><p class="bilgi" style="margin-top:6px">Karar vermediyseniz “birlikte belirleyelim” yazın.</p><p class="hata" id="sf-fiyat-h" role="alert"></p></div>
+  <fieldset class="tum" data-is="Satmak"><legend>Nasıl satılsın?</legend><div class="sec"><label><input type="radio" name="hiz" value="Birlikte karar verelim" checked><span>Birlikte karar verelim</span></label><label><input type="radio" name="hiz" value="Hızlı satılsın"><span>Hızlı satılsın</span></label><label><input type="radio" name="hiz" value="Normal satılsın"><span>Normal satılsın</span></label><label><input type="radio" name="hiz" value="Bekleyebilirim"><span>Bekleyebilirim</span></label></div><p class="bilgi" style="margin-top:12px">Uygun fiyat hızlı satar, yüksek fiyat bekler.</p></fieldset>
+  <fieldset class="tum" data-is="Kiraya vermek" data-ev hidden><legend>Eşya durumu</legend><div class="sec"><label><input type="radio" name="esya" value="Boş" checked><span>Boş</span></label><label><input type="radio" name="esya" value="Eşyalı"><span>Eşyalı</span></label></div></fieldset>
+  <div class="tum" data-is="Kiraya vermek" hidden><label for="sf-bos">Ne zaman kiraya verilebilir?</label><input type="text" id="sf-bos" name="bos" maxlength="120" placeholder="Örnek: hemen, 1 Mart" required aria-describedby="sf-bos-h"><p class="hata" id="sf-bos-h" role="alert"></p></div>
+  <div class="tum"><label for="sf-ad">Adınız ve soyadınız</label><input type="text" id="sf-ad" name="ad" maxlength="120" required aria-describedby="sf-ad-h" autocomplete="name"><p class="hata" id="sf-ad-h" role="alert"></p></div>
+  <div class="tum"><label for="sf-not">Daire ve site hakkında eklemek istedikleriniz</label><textarea id="sf-not" name="not" maxlength="600" placeholder="Örnek: Mutfağı yeni, kapalı otoparkı var, sitede havuz var" aria-describedby="sf-foto"></textarea><p class="bilgi" id="sf-foto" style="margin-top:6px">Fotoğraflarınızı WhatsApp açılınca aynı sohbete ekleyin. Dairenin ve sitenin fotoğrafları olabilir.</p></div>
+  <button class="dug altin tum" type="submit">WhatsApp’tan gönder</button>
+  <p class="bilgi tum">Bilgileriniz bu sitede kaydedilmez, yalnızca sizin göndereceğiniz mesajda yer alır.</p>
+  <p class="bilgi tum" id="sf-son" role="status" hidden>Mesajınız WhatsApp’ta hazır. Gönder’e basın, ardından fotoğraflarınızı aynı sohbete ekleyin.</p>
+ </form>
 </div></section>
 
 <section id="hakkimizda"><div class="kap hak">
@@ -716,7 +750,7 @@ dl.addEventListener("cancel",e=>{const i=$(".isik",dl);if(i&&!i.hidden){e.preven
 dl.addEventListener("keydown",e=>{const i=$(".isik",dl);if(i&&!i.hidden&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){e.preventDefault();dl._gos(e.key==="ArrowLeft"?-1:1)}});
 dl.addEventListener("close",()=>{$("video",dl)?.pause();document.body.classList.remove("kilit");if(dz()>taban)history.go(taban-dz());else if(bul(location.hash.slice(1))){taban=0;history.replaceState(null,"",location.pathname)}filmDur(false);kartDur(false)});
 const ilk=location.hash.slice(1);if(bul(ilk)){if(!dz()){taban=1;history.replaceState({d:1},"",location.hash)}ac(ilk)}
-window.QASIST={site:"ana",z:36,alt:88,git:id=>ac(id),ac:k=>{qKapat=()=>{qKapat=null;k()};history.pushState({q:1},"",location.pathname+location.search+location.hash);return()=>{qKapat=null;setTimeout(()=>{if(history.state?.q)history.back()})}}};
+window.QASIST={site:"ana",z:36,alt:88,git:id=>/^evinizi-/.test(id)?setTimeout(()=>formaGit(id==="evinizi-kiraya"),350):ac(id),ac:k=>{qKapat=()=>{qKapat=null;k()};history.pushState({q:1},"",location.pathname+location.search+location.hash);return()=>{qKapat=null;setTimeout(()=>{if(history.state?.q)history.back()})}}};
 
 // Hakkımızda, kanallar, iletişim
 const say=t=>P.filter(p=>t.includes(p.tur)).length;
@@ -748,5 +782,27 @@ $$("nav a",ust).forEach(a=>a.addEventListener("click",()=>{ust.classList.remove(
 document.addEventListener("contextmenu",e=>{if(e.target.closest("img,video,.kart,.fk,.hk,.galeri,.isik,.d-film"))e.preventDefault()});
 document.addEventListener("dragstart",e=>{if(e.target.closest("img,video,a"))e.preventDefault()});
 </script>
-<script src="q-asist.js?v=2" defer></script>
+<script>
+(()=>{const f=document.getElementById("satForm"),G=i=>document.getElementById(i);
+const arsa=()=>{const a=f.elements.tur.value==="Arsa",i=f.elements.islem.value;["oda","kat"].forEach(n=>f.elements[n].parentElement.hidden=a);f.querySelectorAll("[data-is]").forEach(e=>e.hidden=e.dataset.is!==i||a&&"ev"in e.dataset);document.getElementById("sf-fl").textContent=i==="Satmak"?"Düşündüğünüz fiyat":"Düşündüğünüz aylık kira"};
+f.addEventListener("change",arsa);arsa();
+/* Q Asist ve bağlantılar (#evinizi-satin, #evinizi-kiraya) formu doğru seçimle açar */
+window.formaGit=kira=>{f.elements.islem.value=kira?"Kiraya vermek":"Satmak";arsa();const b=document.getElementById("evinizi-satin");b.querySelectorAll("[data-r]").forEach(e=>e.classList.add("gor"));f.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"})};
+const kirayaBak=()=>{if(location.hash==="#evinizi-kiraya")setTimeout(()=>window.formaGit(true),300)};addEventListener("hashchange",kirayaBak);kirayaBak();
+const hata=(n,x)=>{const e=f.elements[n];x?e.setAttribute("aria-invalid","true"):e.removeAttribute("aria-invalid");G("sf-"+n+"-h").textContent=x||""};
+const ZOR={yer:"Mahalleyi ya da yerini yazın.",konum:"Konumunuzu ekleyin, harita bağlantısını ya da açık adresi yazın.",oda:"Oda sayısını yazın.",m2:"Metrekaresini yazın.",kat:"Bulunduğu katı yazın.",fiyat:"Düşündüğünüz rakamı yazın.",bos:"Ne zaman kiraya verilebileceğini yazın.",ad:"Adınızı ve soyadınızı yazın."};
+Object.keys(ZOR).forEach(n=>f.elements[n].addEventListener("input",()=>hata(n)));
+/* net konum: telefonun konumu, harita bağlantısı ya da kapı numaralı açık adres */
+const netMi=x=>/^https?:\/\/\S*(maps|goo\.gl|yandex)\S*/i.test(x)||/-?\d{2}\.\d{3,}\s*,\s*-?\d{2}\.\d{3,}/.test(x)||x.length>=15&&/\d/.test(x);
+G("sf-kb").addEventListener("click",()=>{const b=G("sf-kb"),d=G("sf-konum-b"),olmadi=()=>{b.disabled=false;d.textContent="Konum alınamadı. Harita bağlantısını ya da kapı numarasıyla açık adresi yazın.";f.elements.konum.focus()};if(!navigator.geolocation)return olmadi();b.disabled=true;d.textContent="Konumunuz alınıyor…";
+navigator.geolocation.getCurrentPosition(k=>{const c=k.coords;b.disabled=false;f.elements.konum.value=`https://www.google.com/maps?q=${c.latitude.toFixed(6)},${c.longitude.toFixed(6)}`;hata("konum");const m=Math.round(c.accuracy);d.textContent=m>100?`Konum eklendi ama yaklaşık ${m} metre sapabilir. Açık adresi de aşağıdaki bölüme yazın.`:`Konumunuz eklendi, yaklaşık ${m} metre doğrulukla.`},olmadi,{enableHighAccuracy:true,timeout:15000,maximumAge:0})});
+f.addEventListener("focusin",()=>document.documentElement.classList.add("form-acik"));f.addEventListener("focusout",()=>document.documentElement.classList.remove("form-acik"));
+f.addEventListener("submit",e=>{e.preventDefault();const v=n=>f.elements[n].value.trim(),a=v("tur")==="Arsa",k=v("islem")!=="Satmak";
+let ilk=null;for(const n in ZOR){const e=f.elements[n],gor=!e.closest("[hidden]"),bos=gor&&(!v(n)||n==="konum"&&!netMi(v(n)));hata(n,bos?ZOR[n]:"");if(bos&&!ilk)ilk=e}
+if(ilk){ilk.focus();return}
+const s=[["Mülk",v("tur")],["Yeri",v("yer")],["Konum",v("konum")],["Oda",a?"":v("oda")],["Metrekare",v("m2")],["Kat",a?"":v("kat")],[k?"Düşündüğüm aylık kira":"Düşündüğüm fiyat",v("fiyat")],["Nasıl satılsın",k?"":v("hiz")],["Eşya",k&&!a?v("esya"):""],["Ne zaman kiraya verilebilir",k?v("bos"):""],["Ek bilgi",v("not")],["Adım",v("ad")]].filter(x=>x[1]).map(x=>x.join(": "));
+const m=`Merhaba, mülkümü ${v("islem")==="Satmak"?"satmak":"kiraya vermek"} istiyorum.\n\n${s.join("\n")}\n\nFotoğrafları bu sohbete ekliyorum.`;
+window.open(`https://wa.me/${window.FIRMA.whatsapp}?text=${encodeURIComponent(m)}`,"_blank","noopener");G("sf-son").hidden=false})})();
+</script>
+<script src="q-asist.js?v=5" defer></script>
 </body></html>
