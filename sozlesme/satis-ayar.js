@@ -24,6 +24,11 @@
       if (/^(ozellikler|konum_bilgisi|(protokol_)?takyidat|hisse_durumu|satici_goturdugu|teslim_belgeler|yetki_ozel_sartlar|kdv_durumu)$/.test(k)) return "uzun";
     },
     etiket: {},
+    // Belgeye girmez; ofiste taraflar kabul edince özel şartlara eklenir.
+    istek: [
+      { k: "satici_ozel_istek", grup: "S7", grupAd: "Ofis doldurur", etiket: "Satıcının özel madde isteği", musteri: "Sözleşmeye eklenmesini istediğiniz özel madde", belge: ["yetki", "kapora"] },
+      { k: "alici_ozel_istek", grup: "S7", grupAd: "Ofis doldurur", etiket: "Alıcının özel madde isteği", musteri: "Sözleşmeye eklenmesini istediğiniz özel madde", belge: ["kapora"] }
+    ],
     ipucu: {
       ilan_fiyati_yazi: OTO, satis_bedeli_yazi: OTO, kapora_yazi: OTO, kalan_bedel: OTO, hizmet_bedeli_toplam_oran: OTO,
       hizmet_bedeli_satici: "Boş bırakın; orandan hesaplanır.", hizmet_bedeli_alici: "Boş bırakın; orandan hesaplanır.", hizmet_bedeli_toplam: OTO,
@@ -92,7 +97,7 @@
         adimlar: [
           { id: "bilgi", ad: "Satıcı bilgileri", alt: "Sözleşmede adınıza yazılacak bilgiler.", k: ["satici_ad", "satici_tc", "satici_adres", "satici_telefon", "satici_eposta", "satici_medeni_hal", "satici_es_ad", "satici_es_tc", "aile_konutu", "hisse_durumu"] },
           { id: "tasinmaz", ad: "Satılacak taşınmaz", alt: "Bildiklerinizi yazın; kalanını tapu kaydından biz tamamlarız.", k: TASINMAZ },
-          { id: "izin", ad: "İlan ve çekim izinleri", alt: "Yalnız “Evet” dediğiniz kanalları kullanırız.", k: ["ilan_izni", "foto_izni", "video_izni", "uc_b_tur_izni", "dron_izni", "pankart_izni", "adres_gizleme", "anahtar_teslim", "gosterim_saatleri"] }
+          { id: "izin", ad: "İlan ve çekim izinleri", alt: "Yalnız “Evet” dediğiniz kanalları kullanırız.", k: ["ilan_izni", "foto_izni", "video_izni", "uc_b_tur_izni", "dron_izni", "pankart_izni", "adres_gizleme", "anahtar_teslim", "gosterim_saatleri", "satici_ozel_istek"] }
         ]
       },
       alici: {
@@ -105,7 +110,7 @@
         not: "Belgeler ofisimizde birlikte okunur ve ıslak imza ile tamamlanır. Taşınmaz gösterimi ücretsizdir.",
         adimlar: [
           { id: "bilgi", ad: "Alıcı bilgileri", alt: "Belgelerde adınıza yazılacak bilgiler.", k: ["alici_ad", "alici_tc", "alici_adres", "alici_telefon", "alici_eposta", "alici_uyruk"] },
-          { id: "plan", ad: "Satın alma planı", alt: "Protokole doğru şartları yazabilmemiz için.", k: ["kredi_sarti", "kredi_banka", "alici_paylar", "alici_refakatci"] }
+          { id: "plan", ad: "Satın alma planı", alt: "Protokole doğru şartları yazabilmemiz için.", k: ["kredi_sarti", "kredi_banka", "alici_paylar", "alici_refakatci", "alici_ozel_istek"] }
         ]
       }
     }

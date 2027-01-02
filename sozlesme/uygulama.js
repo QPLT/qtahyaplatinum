@@ -33,10 +33,19 @@
   if (Q.etiket) ETIKET = Q.etiket;
   if (Q.ipucu) IPUCU = Q.ipucu;
 
-  var alanlar = S.alanlar.map(function (f) {
+  // Özel madde istekleri: müşteri yalnız ister. Belgeye girmez; ofiste taraflar kabul edince özel şartlara eklenir.
+  var ISTEK = Q.istek || [
+    { k: "kiraci_ozel_istek", grup: "A6", grupAd: "Kullanım", etiket: "Kiracının özel madde isteği", musteri: "Sözleşmeye eklenmesini istediğiniz özel madde" },
+    { k: "kiraya_veren_ozel_istek", grup: "A6", grupAd: "Kullanım", etiket: "Mal sahibinin özel madde isteği" }
+  ];
+  var ISTEK_IPUCU = "İstediğiniz özel bir şart varsa yazın. İki taraf da kabul ederse ve kanuna uygunsa sözleşmeye eklenir.";
+  var istekK = {}; ISTEK.forEach(function (x) { istekK[x.k] = x; BAGLANTI_HARIC[x.k] = 1; if (!Q.roller && x.musteri) MUSTERI_EK[x.k] = 1; });
+
+  var alanlar = S.alanlar.concat(ISTEK).map(function (f) {
     var e = ETIKET[f.k] || f.etiket.replace(/\s*\((ofisle|imza bölümüne)[^)]*\)/g, "").replace(/\s*\(rakamla\)/, "");
     if (f.k === "senet_tutari" || f.k === "senet_sayisi") e = ETIKET[f.k];
-    return { k: f.k, grup: f.grup, grupAd: GRUPAD[f.grup] || f.grupAd, belge: f.belge || [], etiket: e, ornek: f.ornek, ipucu: IPUCU[f.k] || "" };
+    if (f.musteri && !OFIS) e = f.musteri;
+    return { k: f.k, grup: f.grup, grupAd: GRUPAD[f.grup] || f.grupAd, belge: f.belge || [], etiket: e, ornek: f.ornek, ipucu: istekK[f.k] ? (OFIS ? "" : ISTEK_IPUCU) : IPUCU[f.k] || "" };
   });
   var alanK = {}; alanlar.forEach(function (f) { alanK[f.k] = f; });
   function musteriMi(f) { if (Q.roller) return ROL && Q.roller[ROL].adimlar.some(function (a) { return a.k.indexOf(f.k) >= 0; }); return (MUSTERI_GRUP[f.grup] && !MUSTERI_HARIC[f.k]) || MUSTERI_EK[f.k]; }
@@ -108,7 +117,7 @@
     if (/tarih/.test(k) || /_odeme$/.test(k)) return "date";
     if (/_saati$/.test(k)) return "time";
     if (SECENEK[k]) return "evethayir";
-    if (/adres|isyeri|ozel_sartlar|demirbaslar|eklentiler|tapu_malik|kusurlar/.test(k)) return "uzun";
+    if (/adres|isyeri|ozel_sartlar|ozel_istek|demirbaslar|eklentiler|tapu_malik|kusurlar/.test(k)) return "uzun";
     return "metin";
   }
   function hataBul(k, v) {
@@ -162,7 +171,16 @@
     }
     lab.appendChild(inp);
     if (f.ipucu) lab.appendChild(el("small", { text: f.ipucu }));
+    if (OFIS && istekK[f.k]) return el("div", null, [lab, el("button", { type: "button", "class": "btn sade", style: "width:100%;margin:-4px 0 18px", on: { click: function () { istekEkle(f); } } }, ["Kabul edildi, özel şartlara ekle"])]);
     return lab;
+  }
+  function istekEkle(f) {
+    var v = deger(f.k).trim().replace(/[.\s]+$/, ""), h = V._belge === "yetki" ? "yetki_ozel_sartlar" : "ozel_sartlar", o = (V[h] || "").trim().replace(/[.\s]+$/, "");
+    if (/^yok(tur)?$/i.test(o)) o = "";
+    if (!v) { alert("Önce isteği yazın."); return; }
+    if (o.indexOf(v) >= 0) { alert("Bu istek özel şartlarda zaten var."); return; }
+    if (!confirm("Bu istek özel şartlara eklenecek:\n\n" + v + "\n\nİki taraf da kabul etti mi? Kanuna uygun olduğunu kontrol ettiniz mi?")) return;
+    V[h] = (o ? o + "; " : "") + v; kaydet(); ciz(); alert("Özel şartlara eklendi. Belgeyi açınca görünür, oradan düzeltebilirsiniz.");
   }
   function temizleHata(lab) { lab.classList.remove("hata"); var h = $("small.h", lab); if (h) h.remove(); }
   function denetle(liste) {
@@ -203,7 +221,7 @@
     { id: "hos" },
     { id: "kiraci", ad: "Kiracı bilgileri", alt: "Sözleşmede adınıza yazılacak bilgiler.", f: function (x) { return x.grup === "A2"; } },
     { id: "kefil", ad: "Müteselsil kefil", alt: "Kefilinizin bilgileri. Kefil, ofiste kefalet cümlesini kendi el yazısıyla yazar.", f: function (x) { return x.grup === "A3" && musteriMi(x); } },
-    { id: "kullanim", ad: "Dairenin kullanımı", alt: "Evde kimlerin oturacağı ve evcil hayvan bilgisi.", f: function (x) { return MUSTERI_EK[x.k]; } },
+    { id: "kullanim", ad: "Dairenin kullanımı", alt: "Evde kimlerin oturacağı, evcil hayvan bilgisi ve varsa özel isteğiniz.", f: function (x) { return MUSTERI_EK[x.k]; } },
     { id: "kontrol" },
     { id: "bitti" }
   ];
@@ -311,7 +329,7 @@
   // Kimlik bilgisi web adresine konmaz: uygulama doğrudan açılır (whatsapp://), olmazsa metin kopyalanır.
   function formAdi(rol) { return "Q FORM · " + (rol ? { satici: "SATICI", alici: "ALICI" }[rol] : "KİRACI"); }
   // Kiracı ve kefilde aynı adlı alanlar var ("Ad soyad"); mesajda karışmasın.
-  function mesajEtiket(f) { return (/^kefil_/.test(f.k) ? "Kefil · " : "") + f.etiket; }
+  function mesajEtiket(f) { return istekK[f.k] ? istekK[f.k].etiket : (/^kefil_/.test(f.k) ? "Kefil · " : "") + f.etiket; }
   function rolAlanlari(rol) {
     return alanlar.filter(function (f) { return rol ? Q.roller[rol].adimlar.some(function (a) { return a.k.indexOf(f.k) >= 0; }) : musteriMi(f); });
   }
