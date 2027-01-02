@@ -681,13 +681,13 @@ float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.
 float n(vec2 p){vec2 i=floor(p),u=fract(p);u=u*u*(3.-2.*u);return mix(mix(h(i),h(i+vec2(1,0)),u.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),u.x),u.y);}
 void main(){vec2 P=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/R*V,d=P-D;float alt=S.y+S.w,q=d.y/(alt-D.y),hw=max(S.z*o*q*1.03,.5),u=d.x/hw;
 vec3 s=vec3(0);
-if(q>0.&&q<1.15){float ic=smoothstep(1.05,.86,abs(u))*(1.-smoothstep(.5,1.1,q))*smoothstep(0.,.03,q);
+if(q>0.&&q<1.15){float ic=smoothstep(1.08,.6,abs(u))*(1.-smoothstep(.5,1.1,q))*smoothstep(0.,.03,q);
 float st=n(vec2(u*7.+3.,t*.16))*.55+n(vec2(u*26.,t*.3+7.))*.3+n(vec2(u*80.,t*.2))*.15;st=pow(st,1.7)*2.;
 float du=n(P*.007+vec2(t*.09,-t*.05))*.6+n(P*.021-vec2(t*.07,t*.1))*.4;
 vec3 r=u<0.?mix(B,A,smoothstep(.1,.8,-u)):mix(B,C,smoothstep(.1,.8,u));
 vec3 c=mix(vec3(1.,.9,.72),r,.6*smoothstep(.08,.5,q));
-float ke=smoothstep(.6,.98,abs(u));c+=ke*.5*(.5+.5*cos(6.283*(abs(u)*2.6+vec3(0.,.33,.67))))-ke*.15;
-float du2=mix(1.,.2,smoothstep(.02,.55,q));s+=c*ic*du2*(.25+st)*(.55+.8*du)*mix(.34,.6,smoothstep(.25,.7,abs(u)+q*.4))*o*k;
+float ke=smoothstep(.5,.95,abs(u));c+=ke*.2*(.5+.5*cos(6.283*(abs(u)*2.6+vec3(0.,.33,.67))))-ke*.06;
+float ue=(S.y-D.y)/(alt-D.y),du2=mix(1.,.2,smoothstep(.02,.55,q))*mix(1.,.3,smoothstep(.04,.12,q)*(1.-smoothstep(ue*.86,ue*1.08,q)));s+=c*ic*du2*(.25+st)*(.55+.8*du)*mix(.34,.6,smoothstep(.25,.7,abs(u)+q*.4))*o*k;
 vec2 g=floor(P/22.),e=vec2(h(g),h(g+9.1));float tw=sin(t*(.5+e.x*1.6)+e.y*40.);vec2 m=(g+.2+.6*e)*22.+vec2(sin(t*.3+e.x*20.),cos(t*.25+e.y*20.))*6.;
 s+=vec3(1.,.92,.78)*smoothstep(1.7*e.x+.5,0.,length(P-m))*max(tw,0.)*step(.55,e.y)*ic*o*k*.8;}
 float fy=(P.y-alt)/S.w;if(fy>0.){vec3 r=d.x<0.?mix(B,A,min(-d.x/S.z,1.)):mix(B,C,min(d.x/S.z,1.));s+=r*exp(-fy*7.)*smoothstep(0.,.09,fy)*smoothstep(1.15,.2,abs(d.x)/S.z)*.2*o*k;}
@@ -701,7 +701,7 @@ function glKur(){if(az)return;try{const gl=AT.getContext("webgl",{alpha:true,pre
  for(const[tp,src]of[[gl.VERTEX_SHADER,"attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"],[gl.FRAGMENT_SHADER,GLS]]){const s=gl.createShader(tp);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));gl.attachShader(pr,s)}
  gl.linkProgram(pr);gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const a=gl.getAttribLocation(pr,"a");gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
  ["R","V","D","S","t","o","f","k","y","A","B","C"].forEach(u=>GU[u]=gl.getUniformLocation(pr,u));GL=gl}catch(e){console.warn("ışık çizilemedi",e.message)}}
-let glO=mobil?.6:.75,glSure=0,glSay=0;
+let glO=Math.min(Math.max(devicePixelRatio||1,1),mobil?1.6:1.4),glSure=0,glSay=0;
 function glBoy(){if(!GL)return;AT.width=Math.round(innerWidth*glO);AT.height=Math.round(AT.clientHeight*zm()*glO);GL.viewport(0,0,AT.width,AT.height)}
 function isikCiz(t,p,kal,titre,z,ad,g){if(!GL||(GEC&&t<.85))return;renk(ad);const pat=Math.exp(-Math.pow((t-1.75)/(t<1.75?.16:.55),2)),ac_=yum(ara(t,1.7,3.1));
  const gl=GL;gl.uniform2f(GU.R,AT.width,AT.height);gl.uniform2f(GU.V,g.W,AT.clientHeight);gl.uniform2f(GU.D,g.W/2,g.y0+(g.yD-g.y0)*kal);gl.uniform4f(GU.S,g.W/2,g.ust,g.yari,g.h);
@@ -718,7 +718,7 @@ function kumKur(){if(az||!GL||SY()>EH()*.15||!LOGO.complete||!LOGO.naturalWidth)
  const K=[[],[],[],[],[],[]];for(let i=0;i<n;i++){const[x,y,g]=T[i];K[g?5:R()*5|0].push({x,y,r:.35+Math.pow(R(),.7)*.95,d:R()*.62,s:2.4+R()*2.2,f:R()*6.28,g:.5+R()})}
  const W=[];for(let i=0;i<(mobil?60:150);i++)W.push({r:R(),a:R()*6.28,h:.2+R()*.7,b:.5+R()*1.3,t:R()});
  KU={K,W,x:AKU.getContext("2d"),E:elmasKur()};GEC=.95;AC.classList.add("toz");kumBoy()}catch(e){KU=null;GEC=0;AC.classList.remove("toz");console.warn("altın tozu çizilemedi",e.message)}}
-function kumBoy(){if(!KU)return;const o=Math.min(devicePixelRatio||1,mobil?1.5:1.35);AKU.width=Math.round(innerWidth*o);AKU.height=Math.round(AKU.clientHeight*zm()*o)}
+function kumBoy(){if(!KU)return;const o=Math.min(devicePixelRatio||1,mobil?2:1.6);AKU.width=Math.round(innerWidth*o);AKU.height=Math.round(AKU.clientHeight*zm()*o)}
 function kumBitti(){KU.E.bit();KU=null;AKU.width=AKU.height=0;AKU.style.display="none"}
 /* gerçek pırlanta kesim: ışın elmasa girer, içeride yüzeylerden yansır, renklere ayrılarak çıkar */
 const ELS=`precision highp float;uniform vec4 P[57];uniform vec2 a;uniform float t;varying vec2 v;
@@ -744,13 +744,13 @@ if(dot(y,y)>.1){float k=1.-max(dot(y,m),0.);f=F0+(1.-F0)*k*k*k*k*k;mat3 W=mat3(c
 C+=K*(1.-f)*vec3(dot(x,x)>.1?ev(x*W).r:0.,ev(y*W).g,dot(z,z)>.1?ev(z*W).b:0.);}
 K*=f*.97;r=reflect(r,m);}
 C+=K*vec3(.5,.55,.65);C=C/(1.+C*.32);C=mix(vec3(dot(C,vec3(.3,.55,.15))),C,.58);C=pow(C*1.12,vec3(.86));
-gl_FragColor=vec4(min(C,1.),1.);}`.replace(/#define DN.*\n/,"").replace(/vec3 ce\(.*\n/,"");
-function elmasKur(){const c=document.createElement("canvas");c.width=c.height=mobil?340:620;const gl=c.getContext("webgl",{alpha:true,premultipliedAlpha:true,antialias:false});if(!gl)throw Error("webgl yok");const pr=gl.createProgram();
+float al=smoothstep(0.,.09,B-A);gl_FragColor=vec4(min(C,1.)*al,al);}`.replace(/#define DN.*\n/,"").replace(/vec3 ce\(.*\n/,"");
+function elmasKur(){const c=document.createElement("canvas");c.width=c.height=mobil?540:760;const gl=c.getContext("webgl",{alpha:true,premultipliedAlpha:true,antialias:false});if(!gl)throw Error("webgl yok");const pr=gl.createProgram();
  for(const[tp,src]of[[gl.VERTEX_SHADER,"attribute vec2 k;varying vec2 v;void main(){v=k;gl_Position=vec4(k,0.,1.);}"],[gl.FRAGMENT_SHADER,ELS]]){const s=gl.createShader(tp);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));gl.attachShader(pr,s)}
  gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error("elmas");gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const l=gl.getAttribLocation(pr,"k");gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
  const Y=[0,1,0,.34],ek=(n,kay,s,c,d)=>{for(let i=0;i<n;i++){const a=(i+kay)*2*Math.PI/n;Y.push(s*Math.cos(a),c,s*Math.sin(a),d)}};ek(8,0,.559,.829,.584);ek(8,.5,.342,.94,.506);ek(16,.5,.656,.755,.679);ek(8,0,.656,-.755,.679);ek(16,.5,.676,-.737,.698);
  gl.uniform4fv(gl.getUniformLocation(pr,"P"),new Float32Array(Y));const a=gl.getUniformLocation(pr,"a");gl.viewport(0,0,c.width,c.height);
- return{c,gl,ciz(ry,rx){gl.uniform2f(a,ry,rx);gl.drawArrays(gl.TRIANGLES,0,3)},bit(){const e=gl.getExtension("WEBGL_lose_context");e&&e.loseContext()}}}
+ let sn=0,ya=0;return{c,gl,ciz(ry,rx){const n=performance.now();if(sn&&n-sn>26&&n-sn<400){if(++ya>=5&&c.width>300){ya=0;c.width=c.height=c.width*.7|0;gl.viewport(0,0,c.width,c.height)}}else if(ya)ya-=.25;sn=n;gl.uniform2f(a,ry,rx);gl.drawArrays(gl.TRIANGLES,0,3)},bit(){const e=gl.getExtension("WEBGL_lose_context");e&&e.loseContext()}}}
 const TON=["#8f7344","#b18f58","#c7a66c","#dcc59a","#f3e3bd","#eef1f6"];
 function kumCiz(T,p){if(!KU)return;const g=PG,x=KU.x,o=AKU.width/g.W,H=AKU.height/o;if(T>3.3||p>.12){kumBitti();return}
  x.setTransform(o,0,0,o,0,0);x.clearRect(0,0,g.W,H);
@@ -767,7 +767,7 @@ function kumCiz(T,p){if(!KU)return;const g=PG,x=KU.x,o=AKU.width/g.W,H=AKU.heigh
  x.globalAlpha=1;x.globalCompositeOperation="source-over"}
 function kamera(n){if(atGor&&!az&&!$("#detay").open){const dt=Math.min((n-sonK)/1000,.05)||0;
  /* yavaş cihazda ışık çözünürlüğü kendiliğinden düşer */
- if(acT0&&tarih()>3.4+GEC&&n-sonK<400){glSure+=n-sonK;if(++glSay>=50){if(glSure/glSay>24&&glO>.3){glO*=.72;glBoy()}glSure=glSay=0}}
+ if(acT0&&tarih()>2+GEC&&n-sonK<400){glSure+=n-sonK;if(++glSay>=(n-sonK>40?10:50)){if(glSure/glSay>21&&glO>.5){glO*=.72;glBoy()}glSure=glSay=0}}
  tP+=(tHedef-tP)*.075;if(tarih()>4+GEC)akis+=dt*.07;perde(tP)}sonK=n;requestAnimationFrame(kamera)}
 if(!az){glKur();olcPerde();glBoy();const yeni=()=>{olcPerde();glBoy();kumBoy()};addEventListener("resize",yeni);AQ.firstElementChild.addEventListener("load",yeni);document.fonts&&document.fonts.ready.then(yeni);requestAnimationFrame(kamera)}
 new IntersectionObserver(e=>{atGor=e[0].isIntersecting;TOP.forEach(v=>{if(!v.parentNode)return;if(atGor&&!$("#detay").open)v.play().catch(()=>{});else v.pause()})}).observe(AC);
